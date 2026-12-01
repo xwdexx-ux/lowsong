@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<style>html,body{background:#000}html[data-theme=light],html[data-theme=light] body{background:#fff}</style>
+<title>lowedit</title>
+<meta name="theme-color" content="#000000" id="metaTheme">
+<script>try{var _t=localStorage.getItem("lowedit_theme");if(_t==="light"){document.documentElement.setAttribute("data-theme","light");document.getElementById("metaTheme").content="#ffffff"}var _l=localStorage.getItem("lowedit_lang");document.documentElement.lang=_l==="ru"?"ru":"en"}catch(e){}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="lowedit">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+@font-face{font-family:"Lowend Inter";src:url(/font.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
+:root{--a:#fff;--b:#8a8a8a;--ink:#000;--text:#fff;--muted:#8a8a8a;--glass:#0d0d0d;--edge:#242424;--track:#2a2a2a;--thumb:#fff;--onA:#000;--playbg:#fff;--playfg:#000;--field:#000;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}html{touch-action:manipulation}
+body{background:var(--ink);color:var(--text);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 80px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.logo{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.logo i{font-style:normal;color:var(--a)}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.grid>*,.card{min-width:0}
+@media(min-width:860px){.grid{grid-template-columns:420px minmax(0,1fr);align-items:start}}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:20px}
+.cover{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 24px 60px #0007;transition:transform .08s linear;display:grid;place-items:center}
+.cover img{width:100%;height:100%;object-fit:cover;display:none}
+.cover.has img{display:block}
+.cover span{font:800 90px "Bricolage Grotesque",sans-serif;opacity:.5}
+.cover.has span{display:none}
+canvas{width:100%;height:56px;display:block;margin:16px 0 4px}
+.title{font:800 24px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{color:var(--muted);font-size:14px}
+.bar{display:flex;align-items:center;gap:14px;margin-top:12px}
+.play{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--playbg);color:var(--playfg);font-size:20px;cursor:pointer;transition:transform .12s}
+.play:active{transform:scale(.94)}
+.play:disabled{opacity:.35;cursor:not-allowed}
+.time{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.seekbox{flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--a) var(--p),var(--track) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--thumb);margin-top:-7px;box-shadow:0 2px 8px #0008}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--a)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--thumb)}
+input[type=range]:disabled{opacity:.4}
+h2{font:800 18px "Bricolage Grotesque",sans-serif;margin-bottom:10px}
+.src{display:flex;gap:8px}
+.src input[type=text]{flex:1;min-width:0;background:var(--field);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;color:var(--text);font:inherit}
+.src input::placeholder{color:#a59cc488}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;background:var(--a);color:var(--onA)}
+.btn.ghost{background:var(--glass);border:1px solid var(--edge);color:var(--text)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.drop{margin-top:10px;display:block;text-align:center;border:1.5px dashed var(--edge);border-radius:14px;padding:16px;color:var(--muted);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--a);color:var(--text)}
+.drop input{position:absolute;opacity:0;pointer-events:none}
+.fx{margin-top:18px}
+.ctl{padding:14px 0;border-top:1px solid var(--edge)}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline}
+.ctl label{font-weight:600}
+.ctl output{font:800 34px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--a)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--edge);background:var(--glass);color:var(--text);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--a)}
+.dl{width:100%;margin-top:18px;padding:16px;font-size:16px}
+.status{min-height:22px;margin-top:10px;text-align:center;color:var(--muted);font-size:14px}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.card{border-radius:18px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cover{background:#161616;box-shadow:none;border-radius:12px}
+.cover span{opacity:.25;width:46%;height:46%;display:block}
+.item{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--edge)}
+.item:first-child{border-top:0}
+.item .meta{flex:1;min-width:0}
+.item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{color:var(--muted);font-size:13px}
+.sm{padding:9px 13px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--a);color:var(--onA);border-color:transparent;font-weight:600}
+#welcome{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 28%,#232323,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .6s,visibility .6s}
+#welcome.out{opacity:0;visibility:hidden}
+.w-sub{color:var(--muted);letter-spacing:.35em;text-transform:uppercase;font-size:12px}
+.w-logo{font:800 clamp(64px,22vw,150px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin-bottom:.2em;background:linear-gradient(180deg,#fff 0%,#a8a8a8 47%,#fff 50%,#4d4d4d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-reflect:below -.1em linear-gradient(transparent 38%,rgba(255,255,255,.3))}
+.w-card{margin-top:30px;width:min(340px,100%);padding:18px;border-radius:22px;background:linear-gradient(135deg,#ffffff22,#ffffff08);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff45,0 20px 50px #000a;position:relative;overflow:hidden}
+.w-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff22 50%,transparent 65%);transform:translateX(-100%);animation:sheen 4s infinite}
+@keyframes sheen{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.w-card::after{animation:none}}
+#nick{width:100%;background:#0006;border:1px solid var(--edge);border-radius:14px;padding:12px 14px;color:var(--text);font:inherit;text-align:center}
+#notice{position:fixed;top:12px;left:12px;right:12px;z-index:90;padding:14px 16px;border-radius:16px;background:var(--text);color:var(--ink);font-weight:600;box-shadow:0 10px 40px #000a;cursor:pointer}
+#notice[hidden]{display:none}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--a);color:var(--onA);margin-left:6px;font-weight:600}
+
+.av{width:36px;height:36px;border-radius:50%;background:#1a1a1a center/cover no-repeat;border:1px solid var(--edge);display:grid;place-items:center;font:800 15px "Bricolage Grotesque",sans-serif;color:var(--text);cursor:pointer;flex:none;padding:0}
+.av.big{width:120px;height:120px;font-size:48px;margin:0 auto;cursor:default}
+#profile{position:fixed;inset:0;z-index:95;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}
+#profile[hidden]{display:none}
+#profile .btn{width:100%;margin-top:8px}
+
+.langb{font-weight:700;letter-spacing:.04em;min-width:46px}
+#langBtnW{position:absolute;top:14px;right:14px}
+#welcome{position:fixed}
+:root[data-theme=light]{--a:#000;--b:#555;--ink:#fff;--text:#000;--muted:#666;--glass:#f3f3f3;--edge:#dadada;--track:#d2d2d2;--thumb:#000;--onA:#fff;--playbg:#000;--playfg:#fff;--field:#fff;color-scheme:light}
+[data-theme=light] .cover{background:#e8e8e8}
+[data-theme=light] .av{background:#e8e8e8}
+[data-theme=light] .src input::placeholder,[data-theme=light] #nick::placeholder{color:#00000066}
+[data-theme=light] #welcome{background:radial-gradient(ellipse at 50% 28%,#fff,#e4e4e4 70%)}
+[data-theme=light] .w-logo{background:linear-gradient(180deg,#000 0%,#5a5a5a 47%,#000 50%,#b5b5b5 100%);-webkit-background-clip:text;background-clip:text}
+[data-theme=light] .w-card{background:linear-gradient(135deg,#00000012,#00000005);border-color:#00000026;box-shadow:inset 0 1px 0 #fff,0 20px 50px #0002}
+[data-theme=light] .w-card::after{background:linear-gradient(110deg,transparent 35%,#ffffff99 50%,transparent 65%)}
+[data-theme=light] #nick{background:#fff}
+[data-theme=light] input[type=range]::-webkit-slider-thumb{box-shadow:0 2px 8px #0004}
+[data-theme=light] .cover{box-shadow:none}
+
+.ctls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctls .ctl,.ctls .ctl:first-of-type{border:1px solid var(--edge);border-radius:16px;padding:12px 14px 6px}
+.ctls .ctl.full{grid-column:1/-1}
+.ctls .ctl .top{flex-direction:column;align-items:flex-start;gap:0}
+.ctls .ctl.full .top{flex-direction:row;align-items:baseline;justify-content:space-between}
+.ctls .ctl label{font-size:14px;color:var(--muted)}
+.ctls .ctl output{font-size:26px;white-space:nowrap}
+.ctls .ctl.full output{font-size:34px}
+.ctls input[type=range]{height:44px}
+.ctls input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:12px}
+.ctls input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-9px}
+.ctls input[type=range]::-moz-range-track,.ctls input[type=range]::-moz-range-progress{height:12px;border-radius:12px}
+.ctls input[type=range]::-moz-range-thumb{width:30px;height:30px}
+
+/* заглушка обложки: белые скруглённые полоски на чистом чёрном */
+.cover{background:#000;border:1px solid var(--edge)}
+.cover span{opacity:1;color:#fff}
+[data-theme=light] .cover{background:#000}
+/* премиум */
+.prem-sub{color:var(--muted);margin:-4px 0 14px}
+.pv{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;display:grid;place-items:center;text-align:center;color:#fff;margin-bottom:14px}
+.pv{container-type:inline-size}
+.pv-t{font:300 clamp(18px,5.4vw,30px)/1.095 "Lowend Inter",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8.44cqw;transform:scaleX(.71);opacity:0;animation:pvfade 8s infinite}
+.pv-bar{position:absolute;left:0;bottom:0;height:4px;background:#fff;width:0;animation:pvbar 8s linear infinite}
+@keyframes pvfade{0%,6%{opacity:0}34%,92%{opacity:1}100%{opacity:0}}
+@keyframes pvbar{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){.pv-t{animation:none;opacity:1}.pv-bar{animation:none;width:40%}}
+.prem-list{margin:10px 0 16px 6px;padding-left:22px;color:var(--muted);font-size:15px}
+.prem-list li{margin:6px 0}
+#premActive{margin:0 0 12px;color:var(--text);font-weight:600}
+#users .item{flex-wrap:wrap}
+
+/* меню + lowedit AI (чат) */
+.logoRow{display:flex;align-items:center}
+.menub,.ai-ib{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:var(--text);border-radius:12px;cursor:pointer;flex:none}
+.menub{margin-left:-8px;margin-right:6px}
+.menub:hover,.ai-ib:hover{background:var(--glass)}
+.menub svg,.ai-ib svg{width:22px;height:22px}
+#drawer{position:fixed;inset:0;z-index:80}
+#drawer[hidden],#aiApp[hidden]{display:none}
+#drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .2s}
+#drawer .panel{position:relative;width:min(300px,84vw);height:100%;background:var(--glass);border-right:1px solid var(--edge);padding:calc(14px + env(safe-area-inset-top)) 12px 16px;display:flex;flex-direction:column;gap:4px;transform:translateX(-100%);transition:transform .22s ease}
+#drawer.open .scrim{opacity:1}#drawer.open .panel{transform:none}
+.dl-h{display:flex;align-items:center;justify-content:space-between;padding:0 4px 14px 10px;font:800 24px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.ditem{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px;border:0;border-radius:12px;background:transparent;color:var(--text);font:500 16px "Instrument Sans",sans-serif;text-align:left;cursor:pointer}
+.ditem:hover,.ditem.on{background:var(--track)}
+.ditem svg{width:20px;height:20px;flex:none}
+.dsec{margin:14px 10px 6px;font:600 12px "Instrument Sans",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#dChats{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:2px}
+.crow{display:flex;align-items:center;border-radius:12px;flex:none}
+.crow:hover,.crow.on{background:var(--track)}
+.crow .ct{flex:1;min-width:0;margin:0;padding:11px 12px;border:0;background:transparent;color:var(--text);font:400 15px "Instrument Sans",sans-serif;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cx{flex:none;width:36px;height:36px;margin:0 4px 0 0;padding:0;border:0;background:transparent;color:var(--muted);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.crow .cx:hover{color:var(--text)}
+.crow .cx svg{width:18px;height:18px}
+#dNone{color:var(--muted);padding:6px 12px;font-size:14px}
+#dNone[hidden]{display:none}
+#aiApp{position:fixed;left:0;right:0;top:0;z-index:70;background:var(--ink);color:var(--text);display:flex;flex-direction:column;height:100vh;height:100dvh;overscroll-behavior:none}
+.ai-top{touch-action:none;flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+.ai-title{font:600 16px "Instrument Sans",sans-serif}
+.ai-feed{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 16px 16px}
+.ai-col{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.ai-empty{text-align:center;margin-top:14vh}
+.ai-empty h1{font:800 38px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.ai-empty p{color:var(--muted);margin-top:6px}
+.ai-sug{display:flex;flex-direction:column;gap:8px;margin-top:26px;align-items:stretch}
+.ai-sug button{margin:0;text-align:left;padding:12px 16px;border:1px solid var(--edge);background:var(--glass);color:var(--text);border-radius:16px;font:400 15px "Instrument Sans",sans-serif;cursor:pointer}
+.ai-sug button:hover{border-color:var(--a)}
+.msg{overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.u{align-self:flex-end;max-width:85%;background:var(--glass);border:1px solid var(--edge);padding:10px 14px;border-radius:18px}
+.msg.a{align-self:flex-start;max-width:100%;line-height:1.6}
+.msg.a.err{color:var(--muted)}
+.ai-w{animation:aiw .6s ease-out both}
+@keyframes aiw{from{opacity:0}to{opacity:1}}
+.ai-acts{display:flex;align-items:center;gap:2px;margin-top:10px;white-space:normal;margin-left:-8px}
+.ai-acts button{background:none;border:0;padding:8px;border-radius:10px;color:var(--muted);cursor:pointer;display:flex;-webkit-tap-highlight-color:transparent}
+.ai-acts button:active{background:var(--glass)}
+.ai-acts button.on{color:var(--text,#fff)}
+.ai-acts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ai-disc{color:var(--muted);font-size:13px;margin-top:6px;white-space:normal}
+.ai-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ai-tag{border:1px solid var(--edge);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--muted);white-space:normal}
+button.ai-tag{margin:0;background:var(--a);color:var(--onA);border-color:transparent;font-weight:600;cursor:pointer}
+.think{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;min-width:0}
+.think{gap:12px}.think .dots{position:relative;flex:none;width:16px;height:14px}.think .dots i{position:absolute;left:0;top:5.5px;width:3.4px;height:3.4px;border-radius:50%;background:var(--text);will-change:transform}.think .dots i:nth-child(1){animation:dA 1.7s ease-in-out infinite}.think .dots i:nth-child(2){animation:dB 1.3s ease-in-out infinite}.think .dots i:nth-child(3){animation:dC 1.9s ease-in-out infinite}@keyframes dA{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(2px,-3px) scale(.7)}50%{transform:translate(1px,2.5px) scale(1.15)}75%{transform:translate(-.5px,-1px) scale(.8)}}@keyframes dB{0%,100%{transform:translate(6px,0) scale(.6)}30%{transform:translate(7px,-4px) scale(1.15)}60%{transform:translate(5px,3px) scale(.85)}}@keyframes dC{0%,100%{transform:translate(12px,0) scale(1.1)}35%{transform:translate(11px,3px) scale(.65)}70%{transform:translate(13px,-3px) scale(1)}}.think b{transition:opacity .2s}
+.think svg{flex:none;width:18px;height:18px;animation:tkp 1.6s ease-in-out infinite}
+.think b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;background:linear-gradient(90deg,var(--muted) 30%,var(--text) 50%,var(--muted) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tks 2s linear infinite}
+@keyframes tkp{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes tks{from{background-position:100% 0}to{background-position:-100% 0}}
+.ai-vid video{display:block;width:100%;max-width:320px;max-height:60vh;margin-top:10px;border-radius:14px;background:#000}
+.ai-vid .ai-tags{margin-top:10px}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--muted);animation:aid 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes aid{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.ai-comp{flex:none;padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
+#aiApp.kb .ai-comp{padding-bottom:8px}
+.ai-box{max-width:720px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:6px}
+.ai-box .ai-in{flex:1;align-self:center;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;max-height:140px;min-height:1.45em;overflow-y:auto;padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;-webkit-tap-highlight-color:transparent;cursor:text}
+.ai-in.empty::before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
+#aiApp.kb .ai-note{display:none}
+.ai-send{flex:none;width:38px;height:38px;margin:0;padding:0;border:0;border-radius:50%;background:var(--a);color:var(--onA);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ai-send:disabled{opacity:.3;cursor:not-allowed}
+.ai-note{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+
+html.ai-lock,html.ai-lock body{overflow:hidden;overscroll-behavior:none}
+html.ai-lock .wrap{visibility:hidden}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.ai-plus{flex:none;width:38px;height:38px;margin:0;padding:0;border:1px solid var(--edge);border-radius:50%;background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
+.ai-plus:hover{background:var(--track)}
+.ai-plus.on{transform:rotate(45deg)}
+.ai-pop{max-width:720px;margin:0 auto 8px;background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:6px;display:flex;flex-direction:column}
+.ai-pop[hidden]{display:none}
+.ai-pop button{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px;border:0;border-radius:12px;background:transparent;color:var(--text);font:500 15px "Instrument Sans",sans-serif;text-align:left;cursor:pointer}
+.ai-pop button:hover,.ai-pop button:active{background:var(--track)}
+.ai-pop svg{width:20px;height:20px;flex:none}
+.ai-atts{max-width:720px;margin:0 auto 8px;display:flex;gap:8px;overflow-x:auto;padding:2px}
+.ai-atts:empty{display:none}
+.att{position:relative;flex:none;width:64px;height:64px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.att img{width:100%;height:100%;object-fit:cover;display:block}
+.att.file{width:auto;min-width:64px;max-width:150px;padding:0 12px;flex-direction:column;gap:2px;color:var(--muted);font-size:11px}
+.att.file b{color:var(--text);font:700 13px "Instrument Sans",sans-serif}
+.att.file .n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att.load{opacity:.5;animation:aid 1.2s infinite}
+.att .x{position:absolute;top:3px;right:3px;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:50%;background:#000c;color:#fff;font-size:13px;line-height:20px;cursor:pointer}
+.att .vb{position:absolute;left:4px;bottom:4px;font-size:10px;line-height:1;background:#000c;color:#fff;border-radius:6px;padding:3px 5px}
+.ai-thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;justify-content:flex-end}
+.ai-thumbs .att{width:72px;height:72px}
+.ai-thumbs .att.file{width:auto;min-width:72px}
+#aiApp.drag{outline:2px dashed var(--a);outline-offset:-8px}
+/* чат не должен ездить: страница под ним намертво закреплена, пока чат открыт (iOS иначе прокручивает её при клавиатуре) */
+html.ai-lock body{position:fixed;left:0;right:0;width:100%}
+#aiApp{will-change:transform}
+.think{flex-wrap:wrap;row-gap:8px}
+.think .pbar{flex:0 0 100%;height:3px;border-radius:3px;background:var(--track);overflow:hidden}
+.think .pbar i{display:block;height:100%;width:0;background:var(--text);border-radius:3px;transition:width .5s linear}
+.ai-vidgone{margin-top:10px;color:var(--muted);font-size:14px}
+</style>
+<style>
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;left:0;right:0;width:100%}
+#aiApp{top:0;will-change:transform}
+.ai-comp{padding-top:6px}
+.ai-box textarea.ai-in{resize:none;display:block;height:auto;line-height:1.45}
+.ai-box textarea.ai-in::placeholder{color:var(--muted)}
+.ai-send.stop svg{display:none}.ai-send.stop::after{content:"";width:12px;height:12px;border-radius:3px;background:var(--onA)}
+.att .x{display:flex;align-items:center;justify-content:center}
+.att .nb{position:absolute;left:4px;top:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#000c;color:#fff;font:700 11px/18px "Instrument Sans",sans-serif;text-align:center}
+.ai-thumbs .att.file .n{max-width:110px}
+a.ai-tag{text-decoration:none;color:var(--muted)}
+.ai-vid{margin-top:10px}
+.ai-vid video{margin-top:0}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:200;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:10px 14px;font-size:14px;max-width:90vw}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:8px;text-align:left}.row a{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style></head><body>
+<div id="toast" hidden></div>
+
+<div id="drawer" hidden>
+  <div class="scrim" id="drScrim"></div>
+  <div class="panel">
+    <div class="dl-h"><span>lowedit</span><button class="ai-ib" id="drClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button class="ditem" id="dNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span data-i="newChat"></span></button>
+    <button class="ditem" id="dProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i="profile"></span></button>
+    <button class="ditem" id="dLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="dLangT"></span></button>
+    <div class="dsec" data-i="chats"></div>
+    <div id="dChats"></div>
+    <div id="dNone" data-i="noChats" hidden></div>
+  </div>
+</div>
+
+<div id="aiApp" role="main" aria-label="lowedit AI">
+  <div class="ai-top">
+    <button class="ai-ib" id="aiMenu" data-aria="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="ai-title">lowedit</div>
+    <button class="ai-ib" id="aiNew" data-aria="newChat" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
+  </div>
+  <div class="ai-feed" id="aiFeed"><div class="ai-col" id="aiCol"></div></div>
+  <div class="ai-comp">
+    <input type="file" id="flMedia" accept="video/*,image/*" multiple hidden>
+    <div class="ai-atts" id="aiAtts"></div>
+    <div class="ai-box"><button type="button" class="ai-plus" id="aiPlus" data-aria="attach" aria-label="Attach"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="aiIn" class="ai-in" rows="1" data-ph="ph" placeholder="Message lowedit" aria-label="Message" autocapitalize="sentences"></textarea><button class="ai-send" id="aiSend" disabled aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+    <div class="ai-note" data-i="note"></div>
+  </div>
+</div>
+
+<div id="profile" hidden>
+  <div class="card" style="width:min(340px,100%);text-align:center;max-height:92vh;overflow:auto">
+    <div class="av big" id="pAv"></div>
+    <div class="title" id="pName" style="text-align:center;margin-top:14px"></div>
+    <div class="hint" id="pStat"></div>
+    <div id="pVids"></div>
+    <input type="file" id="avFile" accept="image/*" hidden>
+    <button class="btn" id="avPick" style="margin-top:16px;width:100%" data-i="pPhoto"></button>
+    <button class="btn ghost" id="avDel" style="width:100%;margin-top:8px" data-i="pPhotoDel"></button>
+    <button class="btn ghost" id="pNick" style="width:100%;margin-top:8px" data-i="pNick"></button>
+    <button class="btn ghost" id="pTheme" style="width:100%;margin-top:8px"></button>
+    <button class="btn ghost" id="pClear" style="width:100%;margin-top:8px" data-i="pClear"></button>
+    <button class="btn ghost" id="pOut" style="width:100%;margin-top:8px" data-i="pOut"></button>
+    <button class="btn ghost" id="pClose" style="width:100%;margin-top:8px" data-i="pClose"></button>
+  </div>
+</div>
+<div id="welcome">
+  <button class="btn ghost sm langb" id="langBtnW">RU</button>
+  <div class="w-sub" data-i="welcome"></div>
+  <div class="w-logo">lowedit</div>
+  <div class="w-card">
+    <input type="text" id="nick" maxlength="20" data-ph="nickPh" placeholder="Your nickname (optional)" autocomplete="off">
+    <button class="btn" id="enter" style="width:100%;margin-top:10px" data-i="enter"></button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const LANG={
+en:{welcome:'welcome to',nickPh:'Your nickname (optional)',enter:'Enter',guest:'guest',pPhoto:'Change photo',pPhotoDel:'Remove photo',pNick:'Change nickname',pOut:'Log out',pClose:'Close',pClear:'Delete files and videos',themeToLight:'Light theme',themeToDark:'Dark theme',
+ hello:'lowedit',sub:'Attach your videos with +, then describe the edit, e.g. clips from video 1, music from video 2',s1:'Clips from video 1, music from video 2, cut to the beat',s2:'Remove the watermark from my video',s3:'Hi! What can you do?',
+ ph:'Message lowedit',note:'lowedit AI can make mistakes.',attach:'Attach',send:'Send',stop:'Stop',menu:'Menu',newChat:'New chat',profile:'Profile',chats:'Chats',noChats:'No chats yet',delQ:'Delete this chat?',copy:'Copy',retry:'Try again',
+ tkVid:'Looking at the video…|Finding the beat and rhythm…|Planning the cuts…|Setting up the edit…',tkChat:'Thinking…|Putting the answer together…',tkLong:'Still working, this is taking a bit longer than usual…',disc:'lowedit is AI and can make mistakes.',vidSave:'Save to Photos',think:'Thinking',queue:'In queue, waiting for a free slot',probe:'Checking the file',frames:'Looking at frames',scenes:'Finding cuts',beats:'Counting beats',listen:'Listening',ffmpeg:'Rendering',
+ dl:'Download ',joined:'Joined ',edits:' · edits: ',newNick:'New nickname:',nickTaken:'This nickname is taken, you joined as a guest. Pick another one.',logoutAsk:'Log out? Your nickname will be freed and your files deleted.',clearAsk:'Delete uploaded files and finished videos?',lost:'Connection lost. If the render took long, check your profile: finished videos are kept.',err:'Error',photoFail:'Could not save the photo.',langName:'Русский'},
+ru:{welcome:'добро пожаловать в',nickPh:'Твой ник (необязательно)',enter:'Войти',guest:'гость',pPhoto:'Сменить фото',pPhotoDel:'Убрать фото',pNick:'Сменить ник',pOut:'Выйти',pClose:'Закрыть',pClear:'Удалить файлы и видео',themeToLight:'Светлая тема',themeToDark:'Тёмная тема',
+ hello:'lowedit',sub:'Прикрепи видео через +, потом опиши эдит: например, клипы из видео 1, музыка из видео 2',s1:'Клипы из видео 1, музыка из видео 2, нарежь под биты',s2:'Убери водяной знак с моего видео',s3:'Привет! Что ты умеешь?',
+ ph:'Напиши lowedit',note:'lowedit AI может ошибаться.',attach:'Прикрепить',send:'Отправить',stop:'Остановить',menu:'Меню',newChat:'Новый чат',profile:'Профиль',chats:'Чаты',noChats:'Пока нет чатов',delQ:'Удалить этот чат?',copy:'Копировать',retry:'Ещё раз',
+ tkVid:'Смотрю видео…|Ищу бит и ритм…|Продумываю нарезку…|Настраиваю эдит…',tkChat:'Размышляю…|Формулирую ответ…',tkLong:'Всё ещё работаю, это занимает чуть дольше обычного…',disc:'lowedit — это ИИ, который может ошибаться.',vidSave:'Сохранить в Фото',think:'Думаю',queue:'В очереди, жду свободное место',probe:'Смотрю файл',frames:'Смотрю кадры',scenes:'Ищу склейки',beats:'Считаю биты',listen:'Слушаю звук',ffmpeg:'Рендерю',
+ dl:'Скачать ',joined:'С нами с ',edits:' · эдитов: ',newNick:'Новый ник:',nickTaken:'Этот ник занят, ты вошёл как гость. Выбери другой.',logoutAsk:'Выйти? Ник освободится, файлы удалятся.',clearAsk:'Удалить загруженные файлы и готовые видео?',lost:'Связь оборвалась. Если рендер шёл долго, загляни в профиль: готовые видео сохраняются.',err:'Ошибка',photoFail:'Не удалось сохранить фото.',langName:'English'}};
+let lang='en';try{if(localStorage.getItem('lowedit_lang')==='ru')lang='ru'}catch(e){}
+const t=k=>(LANG[lang]&&LANG[lang][k])||LANG.en[k]||k;
+let theme='dark';try{if(localStorage.getItem('lowedit_theme')==='light')theme='light'}catch(e){}
+function applyTheme(){if(theme==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');const m=$('metaTheme');if(m)m.content=theme==='light'?'#ffffff':'#000000';$('pTheme').textContent=theme==='light'?t('themeToDark'):t('themeToLight')}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.aria)));$('langBtnW').textContent=lang==='ru'?'EN':'RU';$('dLangT').textContent=t('langName');applyTheme();renderChatList();if(!busy)render()}
+const toggleLang=()=>{lang=lang==='ru'?'en':'ru';try{localStorage.setItem('lowedit_lang',lang)}catch(e){}applyLang()};
+$('langBtnW').onclick=$('dLang').onclick=toggleLang;
+$('pTheme').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('lowedit_theme',theme)}catch(e){}applyTheme()};
+const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,4500)};
+
+/* ---- account: random token in the browser, optional first-come nickname ---- */
+const hex=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
+const tok=(()=>{try{let x=localStorage.getItem('lowedit_token');if(!x){x=hex();localStorage.setItem('lowedit_token',x)}return x}catch(e){return hex()}})();
+let nick='',avatar='',me={name:'',created:Date.now(),edits:0,videos:[]};try{nick=localStorage.getItem('lowedit_nick')||'';avatar=localStorage.getItem('lowedit_avatar')||''}catch(e){}
+$('nick').value=nick;
+const api=(p,o={})=>fetch(p,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+tok}});
+async function hello(){try{const j=await(await api('/api/hello',{method:'POST',body:JSON.stringify({name:nick})})).json();me.name=j.name||'';if(j.taken){toast(t('nickTaken'));nick='';try{localStorage.removeItem('lowedit_nick')}catch(e){}$('nick').value=''}}catch(e){}paintAvs()}
+function paintAv(el){const n=(me.name||nick||'').trim();el.style.backgroundSize='cover';
+  if(avatar){el.style.backgroundImage='url("'+avatar+'")';el.style.color='';el.textContent=''}
+  else if(n){el.style.backgroundImage='';el.style.backgroundColor='';el.style.color='';el.textContent=[...n].slice(0,2).join('').toUpperCase()}
+  else{el.style.backgroundImage='';el.style.backgroundColor='#000';el.style.color='#fff';el.textContent='go'}}
+function paintAvs(){paintAv($('pAv'))}
+$('enter').onclick=()=>{nick=$('nick').value.trim().slice(0,20);try{localStorage.setItem('lowedit_nick',nick);localStorage.setItem('lowedit_in','1')}catch(e){}hello();$('welcome').classList.add('out')};
+$('nick').addEventListener('keydown',e=>e.key==='Enter'&&$('enter').click());
+$('pNick').onclick=()=>{$('profile').hidden=true;const n=prompt(t('newNick'),nick);if(n===null)return;nick=n.trim().slice(0,20);try{localStorage.setItem('lowedit_nick',nick)}catch(e){}$('nick').value=nick;hello()};
+$('pOut').onclick=async()=>{if(!confirm(t('logoutAsk')))return;try{await api('/api/logout',{method:'POST'})}catch(e){}['lowedit_token','lowedit_nick','lowedit_in','lowedit_avatar','loweditChats'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
+$('pClear').onclick=async()=>{if(!confirm(t('clearAsk')))return;await api('/api/reset',{method:'POST'});location.reload()};
+$('pClose').onclick=()=>$('profile').hidden=true;$('profile').onclick=e=>{if(e.target===$('profile'))$('profile').hidden=true};
+$('avPick').onclick=()=>$('avFile').click();
+$('avFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const u=URL.createObjectURL(f),img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u}),n=256,c=document.createElement('canvas');c.width=c.height=n;const s=Math.min(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,n,n);URL.revokeObjectURL(u);avatar=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('lowedit_avatar',avatar)}catch(x){toast(t('photoFail'))}paintAvs()}catch(x){toast(t('photoFail'))}};
+$('avDel').onclick=()=>{avatar='';try{localStorage.removeItem('lowedit_avatar')}catch(e){}paintAvs()};
+async function openProfile(){drawerClose();try{me=await(await api('/api/me')).json()}catch(e){}paintAvs();$('pName').textContent=me.name||nick||t('guest');
+  $('pStat').textContent=t('joined')+new Date(me.created).toLocaleDateString(lang==='ru'?'ru-RU':'en-GB')+t('edits')+me.edits;$('pVids').innerHTML='';
+  (me.videos||[]).forEach(v=>{const r=document.createElement('div'),a=document.createElement('a');r.className='row';a.textContent=v.name+' · '+(v.size/1e6).toFixed(1)+' MB';a.href='/api/v/'+v.name+'?k='+tok;a.target='_blank';r.appendChild(a);$('pVids').appendChild(r)});applyTheme();$('profile').hidden=false}
+$('dProf').onclick=openProfile;
+
+/* ---- keyboard: the chat always fits the visible area ---- */
+function fit(){const v=window.visualViewport,a=$('aiApp');if(!v)return;a.style.height=v.height+'px';a.style.transform='translateY('+v.offsetTop+'px)';a.classList.toggle('kb',window.innerHeight-v.height>120)}
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);fit()}
+
+/* ---- drawer + chat threads (stored on this device) ---- */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const newThread=()=>({id:uid(),title:'',ts:0,msgs:[]});
+let chats=[];try{chats=JSON.parse(localStorage.getItem('loweditChats')||'[]').filter(c=>c&&c.id&&Array.isArray(c.msgs)&&c.msgs.length)}catch(e){}
+chats.sort((a,b)=>b.ts-a.ts);
+let cur=newThread(),busy=false,atts=[],ctl=null;
+const persist=()=>{chats=chats.slice(0,30);for(let i=0;i<4;i++){try{localStorage.setItem('loweditChats',JSON.stringify(chats));return}catch(e){chats=chats.slice(0,Math.max(1,chats.length-5))}}};
+function saveThread(){cur.msgs=cur.msgs.slice(-60);cur.ts=Date.now();if(!cur.title){const f=cur.msgs.find(m=>m.role==='u');cur.title=((f&&(f.show||f.text))||'Chat').replace(/\s+/g,' ').trim().slice(0,40)}if(!chats.includes(cur))chats.unshift(cur);else chats.sort((a,b)=>b.ts-a.ts);persist();renderChatList()}
+function renderChatList(){const box=$('dChats');box.innerHTML='';$('dNone').hidden=chats.length>0;
+  chats.forEach(c=>{const r=document.createElement('div');r.className='crow'+(c===cur?' on':'');const b=document.createElement('button');b.className='ct';b.textContent=c.title||'Chat';b.onclick=()=>{if(busy)return;cur=c;render();drawerClose();renderChatList()};
+    const x=document.createElement('button');x.className='cx';x.setAttribute('aria-label','Delete');x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.onclick=()=>{if(busy||!confirm(t('delQ')))return;chats=chats.filter(z=>z!==c);persist();if(cur===c){cur=newThread();render()}renderChatList()};r.append(b,x);box.appendChild(r)})}
+const drawer=$('drawer');
+function drawerOpen(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();renderChatList();drawer.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>drawer.classList.add('open')))}
+function drawerClose(){drawer.classList.remove('open');setTimeout(()=>{if(!drawer.classList.contains('open'))drawer.hidden=true},230)}
+$('aiMenu').onclick=drawerOpen;$('drClose').onclick=$('drScrim').onclick=drawerClose;
+function newChat(){if(busy)return;if(cur.msgs.length)cur=newThread();render();renderChatList();drawerClose();$('aiIn').focus()}
+$('aiNew').onclick=$('dNew').onclick=newChat;
+
+/* ---- messages: look and behaviour taken from lowend AI ---- */
+const ACT_ICONS={copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',share:'<svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',speak:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 2 2v3h5.5a2 2 0 0 1 2 2.3l-1 6.5A2 2 0 0 1 17.5 20H7"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-2-2v-3H5.5a2 2 0 0 1-2-2.3l1-6.5A2 2 0 0 1 6.5 4H17"/></svg>',redo:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/></svg>'};
+const col=$('aiCol'),feed=$('aiFeed');
+const toBottom=force=>{if(force===true||feed.scrollHeight-feed.scrollTop-feed.clientHeight<140)feed.scrollTop=feed.scrollHeight};
+function thinkSteps(text,hasVid){ // что ИИ сейчас делает: фразы меняются сами, как «Размышляю…» у Claude; на русском за каждой русской фразой идёт английская
+  const x=String(text).toLowerCase(),k=hasVid||/эдит|слайд|клип|видео|водян|edit|video|clip|watermark/.test(x)?'tkVid':'tkChat';
+  const en=LANG.en[k].split('|');if(lang!=='ru')return en;
+  const ru=LANG.ru[k].split('|'),out=[];ru.forEach((x,i)=>{out.push(x);if(en[i])out.push(en[i])});return out}
+function thinkEl(first,steps){ // строка хода работы: точки слева и переливающийся текст; «N / M» рисует полоску прогресса
+  const d=document.createElement('div');d.className='msg a think';d.setAttribute('role','status');d.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b></b><span class="pbar" hidden><i></i></span>';
+  const b=d.querySelector('b'),bar=d.querySelector('.pbar');let i=0,timer=0,sw=0,lt=0;b.textContent=steps&&steps.length?steps[0]:first;
+  const put=x=>{clearTimeout(sw);b.style.opacity=0;sw=setTimeout(()=>{b.textContent=x;b.style.opacity=1},180)};
+  if(steps&&steps.length>1)timer=setInterval(()=>{i=Math.min(i+1,steps.length-1);put(steps[i]);if(i===steps.length-1)clearInterval(timer)},2400);
+  if(steps)lt=setTimeout(()=>{if(d.isConnected)d.set(t('tkLong'))},25000);
+  d.set=x=>{clearInterval(timer);const m=/(\d+)\s*\/\s*(\d+)/.exec(String(x));
+    if(m&&+m[2]>0){clearTimeout(sw);b.style.opacity=1;b.textContent=x;bar.hidden=false;bar.firstChild.style.width=Math.min(100,+m[1]/+m[2]*100)+'%'}
+    else{bar.hidden=true;put(x)}};
+  const rm=d.remove.bind(d);d.remove=()=>{clearInterval(timer);clearTimeout(sw);clearTimeout(lt);rm()};return d}
+function tile(a){const d=document.createElement('div');if(a.src){d.className='att';const i=document.createElement('img');i.src=a.src;i.alt='';d.appendChild(i)}else{d.className='att file';d.innerHTML='<b></b><span class="n"></span>';d.firstChild.textContent=(a.k||'file').toUpperCase().slice(0,5);d.lastChild.textContent=a.n||''}if(a.num){const nb=document.createElement('span');nb.className='nb';nb.textContent=a.num;d.appendChild(nb)}return d}
+/* номера видео считаются внутри чата: так их и называет человек, и так их видит ИИ */
+const chatFiles=()=>{const o=[];cur.msgs.forEach(m=>(m.atts||[]).forEach(a=>{if(a.name&&!o.includes(a.name))o.push(a.name)}));return o};
+function drawUser(m){const d=document.createElement('div');d.className='msg u';
+  if(m.atts&&m.atts.length){const w=document.createElement('div');w.className='ai-thumbs';if(!m.show)w.style.marginBottom='0';const cf=chatFiles();m.atts.forEach(a=>w.appendChild(tile({...a,num:cf.indexOf(a.name)+1||''})));d.appendChild(w)}
+  if(m.show)d.appendChild(document.createTextNode(m.show));col.appendChild(d)}
+function videoBlock(name){const u='/api/v/'+name+'?k='+tok,w=document.createElement('div');w.className='ai-vid';
+  const v=document.createElement('video');v.src=u;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.addEventListener('loadedmetadata',()=>toBottom(true),{once:true});w.appendChild(v);
+  const row=document.createElement('div');row.className='ai-tags';
+  try{if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.mp4',{type:'video/mp4'})]})){const sv=document.createElement('button');sv.className='ai-tag';sv.textContent=t('vidSave');
+    sv.onclick=async()=>{try{const bl=await(await fetch(u)).blob();await navigator.share({files:[new File([bl],name.replace(/^\w+?_/,''),{type:'video/mp4'})]})}catch(e){}};row.appendChild(sv)}}catch(e){}
+  const a=document.createElement('a');a.href=u+'&dl=1';a.download=name;a.className='ai-tag';a.textContent=t('dl')+name.replace(/^\w+?_/,'');row.appendChild(a);w.appendChild(row);return w}
+function refreshActs(){ // подпись «может ошибаться» и «ещё раз» только у последнего ответа ИИ
+  const all=[...col.querySelectorAll('.ai-acts')].filter(a=>!a.parentNode.hidden),last=all[all.length-1];
+  col.querySelectorAll('.ai-disc').forEach(x=>x.style.display=x.parentNode.querySelector('.ai-acts')===last?'':'none');
+  col.querySelectorAll('.ai-acts .rg').forEach(x=>x.style.display=x.parentNode===last?'':'none')}
+function actsEl(m){
+  const w=document.createElement('div'),f=document.createElement('div');w.className='ai-acts';f.className='ai-disc';f.textContent=t('disc');
+  const mk=(ic,label,fn,cls)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ACT_ICONS[ic];b.setAttribute('aria-label',label);if(cls)b.className=cls;b.onclick=()=>fn(b);w.appendChild(b);return b};
+  const flash=(b,ic)=>{b.innerHTML=ACT_ICONS.ok;setTimeout(()=>{b.innerHTML=ACT_ICONS[ic]},1500)};
+  const copyText=async x=>{try{await navigator.clipboard.writeText(x);return true}catch(e){const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}a.remove();return ok}};
+  mk('copy','Copy',async b=>{if(await copyText(m.text))flash(b,'copy')});
+  mk('share','Share',async b=>{try{if(navigator.share)await navigator.share({text:m.text});else if(await copyText(m.text))flash(b,'share')}catch(e){}});
+  let speaking=false;
+  mk('speak','Read aloud',b=>{if(!('speechSynthesis' in window))return;if(speaking){speechSynthesis.cancel();return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m.text);u.lang=/[а-яё]/i.test(m.text)?'ru-RU':'en-US';
+    const end=()=>{speaking=false;b.innerHTML=ACT_ICONS.speak};u.onend=end;u.onerror=end;speaking=true;b.innerHTML=ACT_ICONS.stop;speechSynthesis.speak(u)});
+  const up=mk('up','Good answer',()=>vote('up')),down=mk('down','Bad answer',()=>vote('down'));
+  const paint=()=>{up.classList.toggle('on',m.fb==='up');down.classList.toggle('on',m.fb==='down')};
+  function vote(v){m.fb=m.fb===v?'':v;paint();if(cur.msgs.includes(m))saveThread()}
+  paint();
+  mk('redo','Regenerate',()=>{if(busy||cur.msgs[cur.msgs.length-1]!==m)return;retry()},'rg');
+  const box=document.createElement('div');box.append(w,f);return box}
+function msgA(m){const d=document.createElement('div');d.className='msg a'+(m.err?' err':'');const tx=document.createElement('span');tx.textContent=m.text||'';d.appendChild(tx);
+  (m.videos||[]).forEach(n=>d.appendChild(videoBlock(n)));if(m.text&&!m.err&&m.role==='a')d.appendChild(actsEl(m));return d}
+function render(){col.innerHTML='';
+  if(!cur.msgs.length){const e=document.createElement('div');e.className='ai-empty';e.innerHTML='<h1></h1><p></p><div class="ai-sug"></div>';e.querySelector('h1').textContent=t('hello');e.querySelector('p').textContent=t('sub');
+    ['s1','s2','s3'].forEach(k=>{const b=document.createElement('button');b.textContent=t(k);b.onclick=()=>{$('aiIn').value=t(k);submit()};e.querySelector('.ai-sug').appendChild(b)});col.appendChild(e)}
+  else cur.msgs.forEach(m=>m.role==='u'?drawUser(m):col.appendChild(msgA(m)));
+  refreshActs();toBottom(true)}
+
+/* ---- composer ---- */
+const inp=$('aiIn');
+function upd(){const has=!!inp.value.trim()||atts.some(a=>a.name);const s=$('aiSend');s.classList.toggle('stop',busy);s.setAttribute('aria-label',busy?t('stop'):t('send'));s.disabled=busy?false:(!has||atts.some(a=>!a.name&&!a.failed))}
+inp.oninput=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,140)+'px';upd()};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();if(!busy)submit()}});
+$('aiPlus').onclick=()=>$('flMedia').click();
+function redrawAtts(){const box=$('aiAtts');box.innerHTML='';const base=chatFiles().length;atts.forEach((a,i)=>{const d=tile({src:a.src,n:a.orig,k:a.kind,num:base+i+1});if(!a.name)d.classList.add('load');const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Remove');x.onclick=()=>{try{a.xhr&&a.xhr.abort()}catch(e){}atts=atts.filter(z=>z!==a);redrawAtts();upd()};d.appendChild(x);if(!a.name){const v=document.createElement('span');v.className='vb';v.textContent=(a.pct||0)+'%';d.appendChild(v)}box.appendChild(d)})}
+function onFiles(inputEl){for(const f of inputEl.files){const ext=((f.name.match(/\.(\w{1,5})$/)||[])[1]||(f.type.split('/')[1]||'file')).toLowerCase();
+  const a={orig:f.name,kind:ext,src:f.type.startsWith('image/')?URL.createObjectURL(f):'',pct:0};atts.push(a);
+  const x=new XMLHttpRequest();a.xhr=x;x.open('POST','/api/upload?name='+encodeURIComponent(f.name));x.setRequestHeader('Authorization','Bearer '+tok);
+  x.upload.onprogress=e=>{a.pct=Math.round(e.loaded/(e.total||1)*100);redrawAtts()};
+  x.onload=()=>{try{a.name=JSON.parse(x.responseText).name}catch(e){atts=atts.filter(z=>z!==a);toast(f.name+': '+t('err'))}redrawAtts();upd()};
+  x.onerror=()=>{atts=atts.filter(z=>z!==a);redrawAtts();toast(f.name+': '+t('err'));upd()};x.send(f)}
+  inputEl.value='';redrawAtts();upd()}
+$('flMedia').onchange=()=>onFiles($('flMedia'));
+
+/* ---- send + stream ---- */
+$('aiSend').onclick=()=>{if(busy){try{ctl&&ctl.abort()}catch(e){}return}submit()};
+function submit(){if(busy)return;const text=inp.value.trim(),ready=atts.filter(a=>a.name);if(!text&&!ready.length)return;
+  const um={role:'u',text:text||(lang==='ru'?'Посмотри видео':'Take a look at the videos'),show:text,atts:ready.map(a=>({n:a.orig,k:a.kind,name:a.name}))};
+  atts=[];redrawAtts();inp.value='';inp.style.height='auto';go(um)}
+function retry(){if(busy)return;while(cur.msgs.length&&cur.msgs[cur.msgs.length-1].role==='a')cur.msgs.pop();const u=cur.msgs.pop();if(!u)return;go(u)}
+function reveal(tx){ // слова плавно проявляются по очереди, как в Claude
+  const q=[];let tm=0,idleCb=null;
+  const pump=()=>{tm=0;const per=Math.max(2,Math.ceil(q.length/60));for(let k=0;k<per&&q.length;k++){const w=document.createElement('span');w.className='ai-w';w.textContent=q.shift();tx.appendChild(w)}toBottom();if(q.length)tm=setTimeout(pump,18);else if(idleCb){const f=idleCb;idleCb=null;f()}};
+  return{push(s){q.push(...String(s).split(/(\s+)/).filter(Boolean));if(!tm)tm=setTimeout(pump,0)},whenIdle(f){if(!q.length&&!tm)f();else idleCb=f}}}
+async function go(um){
+  const hist=cur.msgs.map(x=>({role:x.role,text:x.text||''}));
+  cur.msgs.push(um);render();busy=true;upd();
+  let th=thinkEl('',thinkSteps(um.text,(um.atts||[]).length>0));col.appendChild(th);toBottom(true);
+  let A=null,R=null,txt='',vids=[],newPara=false,failed='';ctl=new AbortController();
+  const dropTh=()=>{if(th){th.remove();th=null}};
+  const showTh=x=>{if(!th){th=thinkEl(x,null);col.appendChild(th)}else th.set(x);toBottom()};
+  const ensureA=()=>{if(!A){const d=document.createElement('div');d.className='msg a';const tx=document.createElement('span');d.appendChild(tx);col.appendChild(d);A={d,tx};R=reveal(tx)}return A};
+  try{
+    const r=await api('/api/chat',{method:'POST',signal:ctl.signal,body:JSON.stringify({message:um.text,history:hist,files:chatFiles()})});
+    if(!r.ok){let e=t('err');try{e=(await r.json()).error||e}catch(x){}failed=e}
+    else{const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+      for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
+        for(const l of ls){if(!l)continue;let o;try{o=JSON.parse(l)}catch(x){continue}
+          if(o.t==='delta'||o.t==='say'){dropTh();ensureA();let x=o.text;if(newPara&&txt){x='\n\n'+x;newPara=false}else if(o.t==='say'&&txt)x='\n\n'+x;txt+=x;R.push(x)}
+          else if(o.t==='turn')newPara=true;
+          else if(o.t==='step')showTh(t(o.k)+'…');
+          else if(o.t==='progress')showTh(t('ffmpeg')+'… '+o.done+' / '+o.total+' '+(lang==='ru'?'с':'s'));
+          else if(o.t==='video'){dropTh();vids.push(o.name);ensureA().d.appendChild(videoBlock(o.name));toBottom(true)}
+          else if(o.t==='done')dropTh()}}}
+  }catch(e){if(!(e&&e.name==='AbortError'))failed=t('lost')}
+  dropTh();ctl=null;busy=false;
+  if(failed&&!txt&&!vids.length){saveThread();col.appendChild(msgA({role:'a',text:failed,err:true}))}
+  else if(txt||vids.length){const m={role:'a',text:txt,videos:vids};cur.msgs.push(m);saveThread();
+    if(A&&txt)R.whenIdle(()=>{A.d.appendChild(actsEl(m));refreshActs();toBottom()})}
+  else saveThread();
+  upd();toBottom()}
+render();applyLang();paintAvs();
+if(localStorage.getItem('lowedit_in')==='1'){$('welcome').classList.add('out');hello()}
+</script></body></html>
