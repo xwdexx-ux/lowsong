@@ -246,6 +246,16 @@ function limited(req, max) {
 }
 // ---- ссылки: TikTok / YouTube / SoundCloud / Spotify -> трек для встроенного плеера
 const OEM = { yt: 'https://www.youtube.com/oembed?format=json&url=', sc: 'https://soundcloud.com/oembed?format=json&url=', sp: 'https://open.spotify.com/oembed?url=', tt: 'https://www.tiktok.com/oembed?url=' };
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+function tikMusic(html) { // из страницы TikTok берём музыку ролика: название, исполнитель, обложка, ссылка на звук
+  const i = html.indexOf('"music":{'); if (i < 0) return null;
+  let d = 0, j = i + 8, inS = false;
+  for (; j < html.length; j++) { const c = html[j]; if (inS) { if (c === '\\') j++; else if (c === '"') inS = false; } else if (c === '"') inS = true; else if (c === '{') d++; else if (c === '}' && --d === 0) break; }
+  try {
+    const m = JSON.parse(html.slice(i + 8, j + 1)), pu = m.playUrl, url = typeof pu === 'string' ? pu : (pu && pu.UrlList && pu.UrlList[0]) || '';
+    return { title: String(m.title || ''), author: String(m.authorName || ''), cover: String(m.coverLarge || m.coverMedium || m.coverThumb || ''), audio: /^https:\/\//.test(url) ? url : '' };
+  } catch (e) { return null; }
+}
 async function resolve(raw) {
   let u; try { u = new URL(String(raw).trim()); } catch (e) { return null; }
   if (!/^https?:$/.test(u.protocol)) return null;
@@ -258,9 +268,22 @@ async function resolve(raw) {
   if (!type) return null;
   let meta = {};
   try { const r = await fetch(OEM[type] + encodeURIComponent(u.href), { signal: AbortSignal.timeout(8000) }); if (r.ok) meta = await r.json(); } catch (e) {}
-  if (type === 'tt' && !ref) ref = String(meta.embed_product_id || ''); // короткие ссылки vm.tiktok.com тоже работают
+  let music = null;
+  if (type === 'tt') {
+    try {
+      const r = await fetch(u.href, { headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(9000) });
+      music = tikMusic(await r.text());
+      if (!ref) { const mm = r.url.match(/\/video\/(\d+)/); if (mm) ref = mm[1]; }
+    } catch (e) {}
+    if (!ref) ref = String(meta.embed_product_id || ''); // короткие ссылки vm.tiktok.com тоже работают
+  }
   if (!/^[\w\-./:%?=&]+$/.test(ref)) return null;
-  return { id: crypto.randomBytes(5).toString('hex'), type, ref, url: u.href, title: String(meta.title || '').slice(0, 200), author: String(meta.author_name || '').slice(0, 80), thumb: type === 'yt' ? 'https://i.ytimg.com/vi/' + ref + '/mqdefault.jpg' : (/^https:\/\//.test(meta.thumbnail_url || '') ? String(meta.thumbnail_url).slice(0, 1500) : '') };
+  const tr = { id: crypto.randomBytes(5).toString('hex'), type, ref, url: u.href, title: String(meta.title || '').slice(0, 200), author: String(meta.author_name || '').slice(0, 80), thumb: type === 'yt' ? 'https://i.ytimg.com/vi/' + ref + '/mqdefault.jpg' : (/^https:\/\//.test(meta.thumbnail_url || '') ? String(meta.thumbnail_url).slice(0, 1500) : '') };
+  if (music) { // для TikTok: название и обложка песни, а не ролика
+    if (music.title) tr.title = music.title.slice(0, 200); if (music.author) tr.author = music.author.slice(0, 80);
+    if (/^https:\/\//.test(music.cover)) tr.thumb = music.cover.slice(0, 1500); if (music.audio) tr.au = music.audio.slice(0, 2000);
+  }
+  return tr;
 }
 async function resolveLink(req, res) {
   const out = (code, o) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };

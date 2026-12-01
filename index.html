@@ -278,7 +278,7 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--muted);font:500 11px "Instrument Sans",sans-serif;cursor:pointer;padding:4px 0;margin:0}
 .tab.on{color:var(--text)}.tab svg{width:26px;height:26px}
 #mini{position:fixed;left:8px;right:8px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:59;display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:var(--track);cursor:pointer;max-width:544px;margin:0 auto}
-#mini[hidden]{display:none}#mini img{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#161616}
+#mini{overflow:hidden}#miniBar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--text)}#mini[hidden]{display:none}#mini img{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#161616}
 #mini .meta{flex:1;min-width:0}#mini b,#mini small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mini button{background:none;border:0;color:var(--text);font-size:24px;padding:6px 8px;cursor:pointer;margin:0}
 </style>
@@ -299,17 +299,17 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
 
   <div class="grid">
     <div>
-      <div id="vHome">
+      <div id="vHome" hidden>
       <section class="card" id="np" aria-label="Now playing" style="margin-bottom:18px">
         <div class="cover" id="cover"><span><svg viewBox="0 0 64 64" width="100%" height="100%" fill="currentColor" aria-hidden="true"><rect x="6" y="28" width="4" height="8" rx="2"/><rect x="12" y="24" width="4" height="16" rx="2"/><rect x="18" y="19" width="4" height="26" rx="2"/><rect x="24" y="14" width="4" height="36" rx="2"/><rect x="30" y="8" width="4" height="48" rx="2"/><rect x="36" y="14" width="4" height="36" rx="2"/><rect x="42" y="19" width="4" height="26" rx="2"/><rect x="48" y="24" width="4" height="16" rx="2"/><rect x="54" y="28" width="4" height="8" rx="2"/></svg></span><img id="coverImg" alt=""></div>
         <div class="title" id="npTitle" style="margin-top:16px"></div>
         <div class="hint" id="npSub"></div>
         <div class="lkc"><button class="btn ghost" id="npHeart" style="flex:none;width:56px">♡</button><button class="btn ghost" id="lkPrev" data-i="lkPrev"></button><button class="btn ghost" id="npPlay" aria-label="Play">▶</button><button class="btn ghost" id="lkNext" data-i="lkNext"></button></div>
-        <div id="lkPlayer"></div>
       </section>
     </div>
     <div id="vLib" hidden>
       <div class="lhead"><h1 data-i="likedH"></h1><div class="hint" id="lkCnt"></div></div>
+      <div id="lkPlayer"></div>
       <div class="lctl"><button class="shuf" id="lkShuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button class="pall" id="lkPlayAll" aria-label="Play">▶</button></div>
       <button class="addrow" id="addRow"><i>+</i><span data-i="addRow"></span></button>
       <section class="card" id="addBox" hidden aria-label="Links" style="margin-bottom:18px">
@@ -338,10 +338,9 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
   </div>
 </div>
 
-<div id="mini" hidden><img id="miniImg" alt=""><div class="meta"><b id="miniT"></b><small class="hint" id="miniS"></small></div><button id="miniHeart">♡</button><button id="miniPlay" aria-label="Play">▶</button></div>
+<div id="mini" hidden><img id="miniImg" alt=""><div class="meta"><b id="miniT"></b><small class="hint" id="miniS"></small></div><button id="miniHeart">♡</button><button id="miniPlay" aria-label="Play">▶</button><button id="miniNext" aria-label="Next">⏭</button><i id="miniBar"></i></div>
 <nav id="tabs">
 <button class="tab on" id="tHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-i="mHome"></span></button>
-<button class="tab" id="tPlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg><span data-i="aiPlayer"></span></button>
 <button class="tab" id="tAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i="lkAdd"></span></button>
 <button class="tab" id="tProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i="profile"></span></button>
 </nav>
@@ -649,7 +648,7 @@ async function refreshThumb(x) { // ссылки на обложки TikTok ус
   if (refreshed.has(x.k)) return; refreshed.add(x.k);
   try {
     const j = await (await fetch('/api/resolve?url=' + encodeURIComponent(x.url))).json();
-    if (j.track && j.track.thumb) { [x, ...lib.filter(y => y.k === x.k), ...(curT && curT.k === x.k ? [curT] : [])].forEach(o => { o.thumb = j.track.thumb; }); persist(); paintCover(); renderLib(); }
+    if (j.track && j.track.thumb) { [x, ...lib.filter(y => y.k === x.k), ...(curT && curT.k === x.k ? [curT] : [])].forEach(o => { o.thumb = j.track.thumb; if (j.track.au) o.au = j.track.au; }); persist(); paintCover(); renderLib(); }
   } catch (e) {}
 }
 function paintCover() { // обложка и название меняются на те, что у текущей песни
@@ -684,11 +683,25 @@ function maxVol(f, type) { // YouTube и SoundCloud дают выставить 
   const m = type === 'yt' ? [{ event: 'command', func: 'unMute', args: [] }, { event: 'command', func: 'setVolume', args: [100] }] : type === 'sc' ? [{ method: 'setVolume', value: 100 }] : [];
   m.forEach(o => [300, 1200, 3000].forEach(ms => setTimeout(() => { try { f.contentWindow.postMessage(JSON.stringify(o), '*'); } catch (e) {} }, ms)));
 }
+const AUD = document.createElement('audio'); AUD.playsInline = true; AUD.preload = 'auto'; // без экрана плеера: управление в мини-плеере внизу
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+const primeAud = () => { AUD.src = SILENT; AUD.play().catch(() => {}); }; // пока нажатие свежее: iOS потом даст включить звук сам
+let audTry = '';
+AUD.onerror = async () => { // ссылка на звук протухла: берём новую один раз, иначе обычный плеер TikTok
+  const x = curT; if (!x || !x.au || AUD.src.startsWith('data:')) return;
+  if (audTry !== x.k) { audTry = x.k; try { const j = await (await fetch('/api/resolve?url=' + encodeURIComponent(x.url))).json(); if (j.track && j.track.au) { x.au = j.track.au; if (j.track.thumb) x.thumb = j.track.thumb; persist(); AUD.src = x.au; AUD.play().catch(() => {}); return; } } catch (e) {} }
+  x.au = ''; persist(); playT(x);
+};
+AUD.ontimeupdate = () => { $('miniBar').style.width = AUD.duration ? (AUD.currentTime / AUD.duration * 100) + '%' : '0'; };
+AUD.onended = () => { if (!AUD.src.startsWith('data:')) $('lkNext').onclick(); };
+AUD.onplay = AUD.onpause = () => { $('miniPlay').textContent = curT && curT.au && !AUD.paused ? '⏸' : '▶'; };
 function playT(x) {
   curT = x; persist(); paintCover();
+  if (x.au) { $('lkPlayer').innerHTML = ''; AUD.src = x.au; AUD.play().catch(() => {}); renderLib(); return; }
+  AUD.pause(); $('miniPlay').textContent = '▶'; $('miniBar').style.width = '0';
   const f = document.createElement('iframe'), box = $('lkPlayer');
   f.className = 'pf ' + x.type; f.src = lkSrc(x); f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true;
-  f.onload = () => maxVol(f, x.type); box.innerHTML = ''; box.appendChild(f); renderLib();
+  f.onload = () => maxVol(f, x.type); box.innerHTML = ''; box.appendChild(f); renderLib(); window.scrollTo && window.scrollTo(0, 0); // для YouTube, SoundCloud и Spotify окошко плеера сверху
 }
 const drawer = $('drawer');
 function drawerOpen() { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); drawer.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('open'))); }
@@ -700,10 +713,11 @@ function paintMini() {
   const im = $('miniImg'); if (x.thumb) { im.referrerPolicy = 'no-referrer'; im.src = x.thumb; im.style.visibility = 'visible'; } else im.style.visibility = 'hidden';
   const h = $('miniHeart'); h.textContent = inLib(x) ? '♥' : '♡'; h.style.color = '';
 }
-function view(v) { $('vHome').hidden = v !== 'home'; $('vLib').hidden = v !== 'lib'; $('tHome').classList.toggle('on', v === 'lib'); $('tPlay').classList.toggle('on', v === 'home'); drawerClose(); paintMini(); window.scrollTo && window.scrollTo(0, 0); }
-$('tHome').onclick = () => view('lib'); $('tPlay').onclick = () => view('home'); $('tProf').onclick = openProfile;
+function view() { $('vHome').hidden = true; $('vLib').hidden = false; $('tHome').classList.add('on'); drawerClose(); paintMini(); }
+$('tHome').onclick = () => view('lib'); $('tProf').onclick = openProfile;
 $('tAdd').onclick = $('addRow').onclick = () => { view('lib'); $('addBox').hidden = false; $('lkUrl').focus(); };
-$('mini').onclick = () => view('home'); $('miniPlay').onclick = e => { e.stopPropagation(); view('home'); }; $('miniHeart').onclick = e => { e.stopPropagation(); $('npHeart').onclick(); };
+const toTop = () => window.scrollTo && window.scrollTo(0, 0); $('mini').onclick = toTop; $('miniNext').onclick = e => { e.stopPropagation(); $('lkNext').onclick(); };
+$('miniPlay').onclick = e => { e.stopPropagation(); if (curT && curT.au) { AUD.paused ? AUD.play() : AUD.pause(); } else toTop(); }; $('miniHeart').onclick = e => { e.stopPropagation(); $('npHeart').onclick(); };
 $('lkPlayAll').onclick = () => { if (lib.length) { playT(lib[0]); view('home'); } };
 $('lkShuf').onclick = () => { if (lib.length) { playT(lib[Math.floor(Math.random() * lib.length)]); view('home'); } };
 $('pLang').onclick = toggleLang;
@@ -712,13 +726,13 @@ $('menuBtn').onclick = drawerOpen; $('drClose').onclick = $('drScrim').onclick =
 $('dProf').onclick = () => { drawerClose(); openProfile(); }; $('dLang').onclick = () => { toggleLang(); drawerClose(); };
 $('lkForm').onsubmit = async e => {
   e.preventDefault(); const u = $('lkUrl').value.trim(); if (!u) return;
-  const btn = $('lkAdd'); btn.disabled = true;
+  const btn = $('lkAdd'); btn.disabled = true; primeAud();
   try {
     const r = await fetch('/api/resolve?url=' + encodeURIComponent(u)), j = await r.json();
     if (!r.ok || !j.track) throw 0;
     const x = { ...j.track }; delete x.id; x.k = lkKey(x);
     const old = lib.find(y => y.k === x.k);
-    if (old) { old.thumb = x.thumb || old.thumb; old.title = x.title || old.title; old.author = x.author || old.author; } else lib.unshift(x);
+    if (old) { old.thumb = x.thumb || old.thumb; old.title = x.title || old.title; old.author = x.author || old.author; old.au = x.au || old.au; } else lib.unshift(x);
     $('lkUrl').value = ''; $('addBox').hidden = true; playT(old || x); view('home');
   } catch (err) { showNotice(t('lkBad')); }
   btn.disabled = false;
@@ -728,7 +742,7 @@ $('npHeart').onclick = () => {
   if (i >= 0) lib.splice(i, 1); else lib.unshift({ ...curT });
   persist(); paintCover(); renderLib();
 };
-$('npPlay').onclick = () => { if (curT) playT(curT); };
+$('npPlay').onclick = () => { if (!curT) return; if (curT.au) { AUD.paused ? AUD.play() : AUD.pause(); } else playT(curT); };
 $('lkPrev').onclick = () => { const i = libIdx(); if (i > 0) playT(lib[i - 1]); };
 $('lkNext').onclick = () => { const i = libIdx(), n = lib[i + 1]; if (n) playT(n); else if (i < 0 && lib[0]) playT(lib[0]); };
 paintCover(); renderLib();
