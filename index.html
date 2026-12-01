@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <style>html,body{background:#000}html[data-theme=light],html[data-theme=light] body{background:#fff}</style>
-<title>lowedit</title>
+<title>lowsong</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#000000" id="metaTheme">
-<script>try{var _t=localStorage.getItem("lowedit_theme");if(_t==="light"){document.documentElement.setAttribute("data-theme","light");document.getElementById("metaTheme").content="#ffffff"}var _l=localStorage.getItem("lowedit_lang");document.documentElement.lang=_l==="ru"?"ru":"en"}catch(e){}</script>
+<script>try{var _t=localStorage.getItem("lowsong_theme");if(_t==="light"){document.documentElement.setAttribute("data-theme","light");document.getElementById("metaTheme").content="#ffffff"}var _l=localStorage.getItem("lowsong_lang");document.documentElement.lang=_l==="ru"?"ru":"en"}catch(e){}</script>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="lowedit">
+<meta name="apple-mobile-web-app-title" content="lowsong">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap">
 <style>
-@font-face{font-family:"Lowend Inter";src:url(/font.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Lowsong Inter";src:url(/inter-light.woff) format("woff");font-weight:300;font-style:normal;font-display:swap}
 :root{--a:#fff;--b:#8a8a8a;--ink:#000;--text:#fff;--muted:#8a8a8a;--glass:#0d0d0d;--edge:#242424;--track:#2a2a2a;--thumb:#fff;--onA:#000;--playbg:#fff;--playfg:#000;--field:#000;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}html{touch-action:manipulation}
@@ -137,7 +140,7 @@ h2{font:800 18px "Bricolage Grotesque",sans-serif;margin-bottom:10px}
 .prem-sub{color:var(--muted);margin:-4px 0 14px}
 .pv{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;display:grid;place-items:center;text-align:center;color:#fff;margin-bottom:14px}
 .pv{container-type:inline-size}
-.pv-t{font:300 clamp(18px,5.4vw,30px)/1.095 "Lowend Inter",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8.44cqw;transform:scaleX(.71);opacity:0;animation:pvfade 8s infinite}
+.pv-t{font:300 clamp(18px,5.4vw,30px)/1.095 "Lowsong Inter",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:8.44cqw;transform:scaleX(.71);opacity:0;animation:pvfade 8s infinite}
 .pv-bar{position:absolute;left:0;bottom:0;height:4px;background:#fff;width:0;animation:pvbar 8s linear infinite}
 @keyframes pvfade{0%,6%{opacity:0}34%,92%{opacity:1}100%{opacity:0}}
 @keyframes pvbar{from{width:0}to{width:100%}}
@@ -147,7 +150,7 @@ h2{font:800 18px "Bricolage Grotesque",sans-serif;margin-bottom:10px}
 #premActive{margin:0 0 12px;color:var(--text);font-weight:600}
 #users .item{flex-wrap:wrap}
 
-/* меню + lowedit AI (чат) */
+/* меню + lowsong AI (чат) */
 .logoRow{display:flex;align-items:center}
 .menub,.ai-ib{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;border:0;background:transparent;color:var(--text);border-radius:12px;cursor:pointer;flex:none}
 .menub{margin-left:-8px;margin-right:6px}
@@ -251,264 +254,440 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
 .think .pbar{flex:0 0 100%;height:3px;border-radius:3px;background:var(--track);overflow:hidden}
 .think .pbar i{display:block;height:100%;width:0;background:var(--text);border-radius:3px;transition:width .5s linear}
 .ai-vidgone{margin-top:10px;color:var(--muted);font-size:14px}
+.pf{display:block;width:100%;border:0;border-radius:12px}.pf.yt{aspect-ratio:16/9}.pf.sc{height:166px}.pf.sp{height:152px}.pf.tt{height:740px;max-width:325px;margin:0 auto}
+.lkc{display:flex;gap:8px;margin:12px 0}.lkc .btn{flex:1}
+.grid{grid-template-columns:minmax(0,1fr)!important;max-width:560px;margin:0 auto}
+.lkth{flex:none;width:48px;height:48px;border-radius:8px;object-fit:cover;background:#161616;border:1px solid var(--edge);margin-right:4px}
+#lkList .item{gap:10px}
+#lkList .item.on b{color:var(--a)}
+#vHome .cover{margin-bottom:0}
+#lkPlayer{margin-top:12px}
 </style>
-<style>
-[hidden]{display:none!important}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{position:fixed;left:0;right:0;width:100%}
-#aiApp{top:0;will-change:transform}
-.ai-comp{padding-top:6px}
-.ai-box textarea.ai-in{resize:none;display:block;height:auto;line-height:1.45}
-.ai-box textarea.ai-in::placeholder{color:var(--muted)}
-.ai-send.stop svg{display:none}.ai-send.stop::after{content:"";width:12px;height:12px;border-radius:3px;background:var(--onA)}
-.att .x{display:flex;align-items:center;justify-content:center}
-.att .nb{position:absolute;left:4px;top:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#000c;color:#fff;font:700 11px/18px "Instrument Sans",sans-serif;text-align:center}
-.ai-thumbs .att.file .n{max-width:110px}
-a.ai-tag{text-decoration:none;color:var(--muted)}
-.ai-vid{margin-top:10px}
-.ai-vid video{margin-top:0}
-#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:200;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:10px 14px;font-size:14px;max-width:90vw}
-.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:8px;text-align:left}.row a{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-</style></head><body>
-<div id="toast" hidden></div>
-
+</head>
+<body>
 <div id="drawer" hidden>
   <div class="scrim" id="drScrim"></div>
-  <div class="panel">
-    <div class="dl-h"><span>lowedit</span><button class="ai-ib" id="drClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <button class="ditem" id="dNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span data-i="newChat"></span></button>
-    <button class="ditem" id="dProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i="profile"></span></button>
-    <button class="ditem" id="dLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="dLangT"></span></button>
-    <div class="dsec" data-i="chats"></div>
-    <div id="dChats"></div>
-    <div id="dNone" data-i="noChats" hidden></div>
+  <nav class="panel" aria-label="Menu">
+    <div class="dl-h"><span>lowsong</span><button class="ai-ib" id="drClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button class="ditem on" id="dHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-i="mHome"></span></button>
+    <button class="ditem" id="dLib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 5l6 14"/></svg><span data-i="mLib"></span><span class="badge" id="dLibN" style="margin-left:auto"></span></button>
+    <button class="ditem" id="dProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i="profile"></span></button>
+    <button class="ditem" id="dLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="mLang"></span></button>
+  </nav>
+</div>
+<div class="wrap">
+  <header><div class="logoRow"><button class="menub" id="menuBtn" data-aria="mMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">lowsong</div></div><div style="display:flex;align-items:center;gap:12px"><span class="hint" id="online"></span><button class="btn ghost sm langb" id="langBtn">RU</button><button class="av" id="avBtn" data-aria="profile" aria-label="Profile"></button></div></header>
+
+  <div class="grid">
+    <div>
+      <div id="vHome">
+      <section class="card" aria-label="Links" style="margin-bottom:18px">
+        <h2 data-i="lkH"></h2>
+        <form class="src" id="lkForm"><input type="text" id="lkUrl" data-ph="lkPh" placeholder="Link" autocomplete="off" autocapitalize="off" inputmode="url" aria-label="Link"><button class="btn" id="lkAdd" data-i="lkAdd"></button></form>
+        <p class="hint" style="margin-top:8px" data-i="lkHint"></p>
+      </section>
+      <section class="card" id="np" aria-label="Now playing" style="margin-bottom:18px">
+        <div class="cover" id="cover"><span><svg viewBox="0 0 64 64" width="100%" height="100%" fill="currentColor" aria-hidden="true"><rect x="6" y="28" width="4" height="8" rx="2"/><rect x="12" y="24" width="4" height="16" rx="2"/><rect x="18" y="19" width="4" height="26" rx="2"/><rect x="24" y="14" width="4" height="36" rx="2"/><rect x="30" y="8" width="4" height="48" rx="2"/><rect x="36" y="14" width="4" height="36" rx="2"/><rect x="42" y="19" width="4" height="26" rx="2"/><rect x="48" y="24" width="4" height="16" rx="2"/><rect x="54" y="28" width="4" height="8" rx="2"/></svg></span><img id="coverImg" alt=""></div>
+        <div class="title" id="npTitle" style="margin-top:16px"></div>
+        <div class="hint" id="npSub"></div>
+        <div class="lkc"><button class="btn ghost" id="npHeart" style="flex:none;width:56px">♡</button><button class="btn ghost" id="lkPrev" data-i="lkPrev"></button><button class="btn ghost" id="npPlay" aria-label="Play">▶</button><button class="btn ghost" id="lkNext" data-i="lkNext"></button></div>
+        <div id="lkPlayer"></div>
+      </section>
+    </div>
+    <div id="vLib" hidden>
+      <section class="card" aria-label="Library" style="margin-bottom:18px">
+        <h2 data-i="libH"></h2>
+        <div id="lkList"></div>
+        <p class="hint" id="lkNone" data-i="lkNone"></p>
+      </section>
+    </div>
+
+      <section class="card fx" id="admin" hidden aria-label="Админ-панель">
+        <h2 data-i="adminH"></h2>
+        <p class="hint" id="adminInfo"></p>
+        <div id="users"></div>
+        <div class="src" style="margin-top:12px"><input type="text" id="noticeText" maxlength="200" data-ph="noticePh" placeholder="Message to everyone"><button class="btn ghost sm" id="noticeBtn" data-i="send"></button></div>
+      </section>
+      <section class="card fx" id="appCard" hidden aria-label="Приложение">
+        <h2 data-i="appH"></h2>
+        <p class="hint" id="appHint" data-i="appHint"></p>
+        <button class="btn" id="installBtn2" style="width:100%;margin-top:12px" data-i="appBtn"></button>
+      </section>
+      <p class="hint" style="text-align:center;margin-top:22px"><a href="#" id="nickLink" style="color:inherit" data-i="changeNick"></a> · <a href="#" id="logoutLink" style="color:inherit" data-i="logout"></a></p>
+      <p class="hint" style="text-align:center;margin-top:10px"><a href="#" id="ownerLink" style="color:inherit" data-i="ownerLogin"></a></p>
+    </div>
   </div>
 </div>
 
-<div id="aiApp" role="main" aria-label="lowedit AI">
-  <div class="ai-top">
-    <button class="ai-ib" id="aiMenu" data-aria="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="ai-title">lowedit</div>
-    <button class="ai-ib" id="aiNew" data-aria="newChat" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
-  </div>
-  <div class="ai-feed" id="aiFeed"><div class="ai-col" id="aiCol"></div></div>
-  <div class="ai-comp">
-    <input type="file" id="flMedia" accept="video/*,image/*" multiple hidden>
-    <div class="ai-atts" id="aiAtts"></div>
-    <div class="ai-box"><button type="button" class="ai-plus" id="aiPlus" data-aria="attach" aria-label="Attach"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="aiIn" class="ai-in" rows="1" data-ph="ph" placeholder="Message lowedit" aria-label="Message" autocapitalize="sentences"></textarea><button class="ai-send" id="aiSend" disabled aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
-    <div class="ai-note" data-i="note"></div>
-  </div>
-</div>
+<div id="notice" hidden></div>
 
 <div id="profile" hidden>
-  <div class="card" style="width:min(340px,100%);text-align:center;max-height:92vh;overflow:auto">
+  <div class="card" style="width:min(340px,100%);text-align:center">
     <div class="av big" id="pAv"></div>
     <div class="title" id="pName" style="text-align:center;margin-top:14px"></div>
-    <div class="hint" id="pStat"></div>
-    <div id="pVids"></div>
+    <div class="hint" id="pRole"></div>
     <input type="file" id="avFile" accept="image/*" hidden>
-    <button class="btn" id="avPick" style="margin-top:16px;width:100%" data-i="pPhoto"></button>
-    <button class="btn ghost" id="avDel" style="width:100%;margin-top:8px" data-i="pPhotoDel"></button>
-    <button class="btn ghost" id="pNick" style="width:100%;margin-top:8px" data-i="pNick"></button>
-    <button class="btn ghost" id="pTheme" style="width:100%;margin-top:8px"></button>
-    <button class="btn ghost" id="pClear" style="width:100%;margin-top:8px" data-i="pClear"></button>
-    <button class="btn ghost" id="pOut" style="width:100%;margin-top:8px" data-i="pOut"></button>
-    <button class="btn ghost" id="pClose" style="width:100%;margin-top:8px" data-i="pClose"></button>
+    <button class="btn" id="avPick" style="margin-top:16px" data-i="pPhoto"></button>
+    <button class="btn ghost" id="avDel" data-i="pPhotoDel"></button>
+    <button class="btn ghost" id="pNick" data-i="pNick"></button>
+    <button class="btn ghost" id="pTheme"></button>
+    <button class="btn ghost" id="pOut" data-i="pOut"></button>
+    <button class="btn ghost" id="pClose" data-i="pClose"></button>
   </div>
 </div>
+
 <div id="welcome">
   <button class="btn ghost sm langb" id="langBtnW">RU</button>
   <div class="w-sub" data-i="welcome"></div>
-  <div class="w-logo">lowedit</div>
+  <div class="w-logo">lowsong</div>
   <div class="w-card">
     <input type="text" id="nick" maxlength="20" data-ph="nickPh" placeholder="Your nickname (optional)" autocomplete="off">
     <button class="btn" id="enter" style="width:100%;margin-top:10px" data-i="enter"></button>
+    <button class="btn ghost" id="installBtn" hidden style="width:100%;margin-top:8px" data-i="install"></button>
+    <p class="hint" id="installHint" hidden style="margin-top:10px" data-i="installHint"></p>
+    <p class="hint" id="onlineW" style="margin-top:10px"></p>
   </div>
 </div>
+
 <script>
-const $=id=>document.getElementById(id);
-const LANG={
-en:{welcome:'welcome to',nickPh:'Your nickname (optional)',enter:'Enter',guest:'guest',pPhoto:'Change photo',pPhotoDel:'Remove photo',pNick:'Change nickname',pOut:'Log out',pClose:'Close',pClear:'Delete files and videos',themeToLight:'Light theme',themeToDark:'Dark theme',
- hello:'lowedit',sub:'Attach your videos with +, then describe the edit, e.g. clips from video 1, music from video 2',s1:'Clips from video 1, music from video 2, cut to the beat',s2:'Remove the watermark from my video',s3:'Hi! What can you do?',
- ph:'Message lowedit',note:'lowedit AI can make mistakes.',attach:'Attach',send:'Send',stop:'Stop',menu:'Menu',newChat:'New chat',profile:'Profile',chats:'Chats',noChats:'No chats yet',delQ:'Delete this chat?',copy:'Copy',retry:'Try again',
- tkVid:'Looking at the video…|Finding the beat and rhythm…|Planning the cuts…|Setting up the edit…',tkChat:'Thinking…|Putting the answer together…',tkLong:'Still working, this is taking a bit longer than usual…',disc:'lowedit is AI and can make mistakes.',vidSave:'Save to Photos',think:'Thinking',queue:'In queue, waiting for a free slot',probe:'Checking the file',frames:'Looking at frames',scenes:'Finding cuts',beats:'Counting beats',listen:'Listening',ffmpeg:'Rendering',
- dl:'Download ',joined:'Joined ',edits:' · edits: ',newNick:'New nickname:',nickTaken:'This nickname is taken, you joined as a guest. Pick another one.',logoutAsk:'Log out? Your nickname will be freed and your files deleted.',clearAsk:'Delete uploaded files and finished videos?',lost:'Connection lost. If the render took long, check your profile: finished videos are kept.',err:'Error',photoFail:'Could not save the photo.',langName:'Русский'},
-ru:{welcome:'добро пожаловать в',nickPh:'Твой ник (необязательно)',enter:'Войти',guest:'гость',pPhoto:'Сменить фото',pPhotoDel:'Убрать фото',pNick:'Сменить ник',pOut:'Выйти',pClose:'Закрыть',pClear:'Удалить файлы и видео',themeToLight:'Светлая тема',themeToDark:'Тёмная тема',
- hello:'lowedit',sub:'Прикрепи видео через +, потом опиши эдит: например, клипы из видео 1, музыка из видео 2',s1:'Клипы из видео 1, музыка из видео 2, нарежь под биты',s2:'Убери водяной знак с моего видео',s3:'Привет! Что ты умеешь?',
- ph:'Напиши lowedit',note:'lowedit AI может ошибаться.',attach:'Прикрепить',send:'Отправить',stop:'Остановить',menu:'Меню',newChat:'Новый чат',profile:'Профиль',chats:'Чаты',noChats:'Пока нет чатов',delQ:'Удалить этот чат?',copy:'Копировать',retry:'Ещё раз',
- tkVid:'Смотрю видео…|Ищу бит и ритм…|Продумываю нарезку…|Настраиваю эдит…',tkChat:'Размышляю…|Формулирую ответ…',tkLong:'Всё ещё работаю, это занимает чуть дольше обычного…',disc:'lowedit — это ИИ, который может ошибаться.',vidSave:'Сохранить в Фото',think:'Думаю',queue:'В очереди, жду свободное место',probe:'Смотрю файл',frames:'Смотрю кадры',scenes:'Ищу склейки',beats:'Считаю биты',listen:'Слушаю звук',ffmpeg:'Рендерю',
- dl:'Скачать ',joined:'С нами с ',edits:' · эдитов: ',newNick:'Новый ник:',nickTaken:'Этот ник занят, ты вошёл как гость. Выбери другой.',logoutAsk:'Выйти? Ник освободится, файлы удалятся.',clearAsk:'Удалить загруженные файлы и готовые видео?',lost:'Связь оборвалась. Если рендер шёл долго, загляни в профиль: готовые видео сохраняются.',err:'Ошибка',photoFail:'Не удалось сохранить фото.',langName:'English'}};
-let lang='en';try{if(localStorage.getItem('lowedit_lang')==='ru')lang='ru'}catch(e){}
-const t=k=>(LANG[lang]&&LANG[lang][k])||LANG.en[k]||k;
-let theme='dark';try{if(localStorage.getItem('lowedit_theme')==='light')theme='light'}catch(e){}
-function applyTheme(){if(theme==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');const m=$('metaTheme');if(m)m.content=theme==='light'?'#ffffff':'#000000';$('pTheme').textContent=theme==='light'?t('themeToDark'):t('themeToLight')}
-function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.aria)));$('langBtnW').textContent=lang==='ru'?'EN':'RU';$('dLangT').textContent=t('langName');applyTheme();renderChatList();if(!busy)render()}
-const toggleLang=()=>{lang=lang==='ru'?'en':'ru';try{localStorage.setItem('lowedit_lang',lang)}catch(e){}applyLang()};
-$('langBtnW').onclick=$('dLang').onclick=toggleLang;
-$('pTheme').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('lowedit_theme',theme)}catch(e){}applyTheme()};
-const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,4500)};
+const $ = id => document.getElementById(id);
 
-/* ---- account: random token in the browser, optional first-come nickname ---- */
-const hex=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
-const tok=(()=>{try{let x=localStorage.getItem('lowedit_token');if(!x){x=hex();localStorage.setItem('lowedit_token',x)}return x}catch(e){return hex()}})();
-let nick='',avatar='',me={name:'',created:Date.now(),edits:0,videos:[]};try{nick=localStorage.getItem('lowedit_nick')||'';avatar=localStorage.getItem('lowedit_avatar')||''}catch(e){}
-$('nick').value=nick;
-const api=(p,o={})=>fetch(p,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+tok}});
-async function hello(){try{const j=await(await api('/api/hello',{method:'POST',body:JSON.stringify({name:nick})})).json();me.name=j.name||'';if(j.taken){toast(t('nickTaken'));nick='';try{localStorage.removeItem('lowedit_nick')}catch(e){}$('nick').value=''}}catch(e){}paintAvs()}
-function paintAv(el){const n=(me.name||nick||'').trim();el.style.backgroundSize='cover';
-  if(avatar){el.style.backgroundImage='url("'+avatar+'")';el.style.color='';el.textContent=''}
-  else if(n){el.style.backgroundImage='';el.style.backgroundColor='';el.style.color='';el.textContent=[...n].slice(0,2).join('').toUpperCase()}
-  else{el.style.backgroundImage='';el.style.backgroundColor='#000';el.style.color='#fff';el.textContent='go'}}
-function paintAvs(){paintAv($('pAv'))}
-$('enter').onclick=()=>{nick=$('nick').value.trim().slice(0,20);try{localStorage.setItem('lowedit_nick',nick);localStorage.setItem('lowedit_in','1')}catch(e){}hello();$('welcome').classList.add('out')};
-$('nick').addEventListener('keydown',e=>e.key==='Enter'&&$('enter').click());
-$('pNick').onclick=()=>{$('profile').hidden=true;const n=prompt(t('newNick'),nick);if(n===null)return;nick=n.trim().slice(0,20);try{localStorage.setItem('lowedit_nick',nick)}catch(e){}$('nick').value=nick;hello()};
-$('pOut').onclick=async()=>{if(!confirm(t('logoutAsk')))return;try{await api('/api/logout',{method:'POST'})}catch(e){}['lowedit_token','lowedit_nick','lowedit_in','lowedit_avatar','loweditChats'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
-$('pClear').onclick=async()=>{if(!confirm(t('clearAsk')))return;await api('/api/reset',{method:'POST'});location.reload()};
-$('pClose').onclick=()=>$('profile').hidden=true;$('profile').onclick=e=>{if(e.target===$('profile'))$('profile').hidden=true};
-$('avPick').onclick=()=>$('avFile').click();
-$('avFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const u=URL.createObjectURL(f),img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u}),n=256,c=document.createElement('canvas');c.width=c.height=n;const s=Math.min(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,n,n);URL.revokeObjectURL(u);avatar=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('lowedit_avatar',avatar)}catch(x){toast(t('photoFail'))}paintAvs()}catch(x){toast(t('photoFail'))}};
-$('avDel').onclick=()=>{avatar='';try{localStorage.removeItem('lowedit_avatar')}catch(e){}paintAvs()};
-async function openProfile(){drawerClose();try{me=await(await api('/api/me')).json()}catch(e){}paintAvs();$('pName').textContent=me.name||nick||t('guest');
-  $('pStat').textContent=t('joined')+new Date(me.created).toLocaleDateString(lang==='ru'?'ru-RU':'en-GB')+t('edits')+me.edits;$('pVids').innerHTML='';
-  (me.videos||[]).forEach(v=>{const r=document.createElement('div'),a=document.createElement('a');r.className='row';a.textContent=v.name+' · '+(v.size/1e6).toFixed(1)+' MB';a.href='/api/v/'+v.name+'?k='+tok;a.target='_blank';r.appendChild(a);$('pVids').appendChild(r)});applyTheme();$('profile').hidden=false}
-$('dProf').onclick=openProfile;
+/* ---------- язык и тема ---------- */
+const LANG = {
+ru: {
+  lkH:'Добавить песню', lkPh:'Вставь ссылку из TikTok, YouTube, SoundCloud или Spotify', lkAdd:'Добавить', lkHint:'Песня сразу играет и сохраняется в твою библиотеку.', lkNone:'Пока пусто. Добавь песню по ссылке на главной.', lkPrev:'Назад', lkNext:'Дальше', lkBad:'Не получилось разобрать ссылку', libH:'Моя библиотека', mHome:'Главная', mLib:'Библиотека', mLang:'Language: English', mMenu:'Меню', npNone:'Добавь песню по ссылке', lkSave:'Сохранить', lkUnsave:'Убрать из библиотеки',
+  pick:'Выбери трек', pickSub:'Загрузи песню ниже', len:'Длина: ', nosound:'Нет звука? Проверь громкость и переключатель «без звука» сбоку телефона.',
+  searchH:'Поиск треков', searchPh:'Название или исполнитель', find:'Найти', searchHint:'Находит 30-секундные превью. Полный трек загрузи сам ниже.',
+  aiH:'lowsong AI', aiPh:'Напиши lowsong AI', aiHello:'lowsong AI', aiSub:'Опиши звук словами или просто пообщайся', aiS1:'Сделай грустный slowed с реверберацией', aiS2:'Добавь мощный бас, но чтобы слышно было на телефоне', aiS3:'Привет! Что ты умеешь?', aiErr:'ИИ недоступен.', aiNew:'Новый чат', aiPlayer:'Плеер', aiOpen:'К плееру', aiNote:'lowsong AI может ошибаться.', aiDisc:'lowsong — это ИИ, который может ошибаться.', aiVidBusy:'Эдит уже собирается. Подожди, пока он закончится, и напиши ещё раз.', aiVidNoStudio:'Не получилось загрузить Студию (нужен Premium и интернет). Сборка не запущена.', aiVidGone:'Файл этого эдита уже не хранится на устройстве. Попроси собрать его заново.', aiVidRestoring:'Достаю видео…', aiTkLong:'Всё ещё работаю, это занимает чуть дольше обычного…', aiVidText:'Видео с текстом', aiVidEdit:'Эдит из видео', aiTkVid:'Смотрю видео…|Ищу бит и ритм…|Продумываю нарезку…|Настраиваю эдит…', aiTkFind:'Ищу подходящий трек…|Сверяю результаты…', aiTkSound:'Подбираю параметры звука…|Настраиваю бас и пространство…|Проверяю баланс…', aiTkChat:'Размышляю…|Формулирую ответ…', aiVidLoad:'Готовлю эдит…', aiVidWait:'Эдит готов к сборке. Вернись на сайт, и я сразу начну', aiVidDone:'Эдит готов.', aiVidSave:'Сохранить в Фото', aiVidDl:'Скачать файл', aiVidFail:'Не получилось собрать эдит.', aiBug:'Это ошибка внутри сайта, а не в твоих файлах.', aiVidNone:'Сначала прикрепи видео, из которых собрать эдит.', aiMenu:'Меню', aiChats:'Чаты', aiNoChats:'Пока нет чатов', aiDelQ:'Удалить этот чат?', aiDel:'Удалить', aiAttPhoto:'Фото и видео', aiAttCam:'Камера', aiAttFile:'Файл (PDF, текст)', aiAttAdd:'Прикрепить', aiLook:'Посмотри вложение', aiAttMax:'Максимум 6 вложений.', aiAttBig:'Файл слишком большой.', aiAttFail:'Не получилось открыть файл.',
+  h1:'1. Трек', drop:'Нажми и выбери песню (mp3, m4a, wav)', h2:'2. Звук', chipLoud:'Громче', chipEcho:'Эхо', chipWater:'Под водой', chipReset:'Сбросить',
+  lSub:'Саб-бас', lDist:'Искажение', chipSub:'Саб-бас', chipDist:'Искажение', chipBBS:'Бас + ускоренный', chipSR:'Замедленный + реверб', chipNC:'Найткор',
+  lSpeed:'Скорость', lBass:'Бас', lReverb:'Реверб', lPan:'8D панорама', lVol:'Громкость', lTreble:'Высокие', lEcho:'Эхо', lMuffle:'Под водой',
+  dlWav:'Скачать WAV', saveLib:'Сохранить в библиотеку', h3:'3. Сохранённое', libEmpty:'Пока пусто. Настрой звук и нажми «Сохранить в библиотеку».',
+  premH:'Premium', premSub:'150 ⭐ Telegram Stars на 30 дней',
+  premDesc:'Premium открывает Студию: делай видео со своим текстом поверх любимого трека. Как в примере выше: чёрный фон, тонкий текст, плавное появление и полоса прогресса.',
+  premB1:'Видео 16:9, 9:16 и 1:1, до 4K', premB2:'Свой текст, шрифт, цвета и размер', premB3:'Выбери кусок трека и плавно убери звук в конце', premB4:'Пресеты стиля и ИИ-помощник: опиши словами, он всё настроит',
+  premBuy:'Купить premium · 150 ⭐', premOpen:'Открыть Студию', premRestore:'Уже оплачивал? Восстановить premium',
+  premUntil:'Premium активен до ', premOn:'Premium включён. Студия открыта.', premOff:'Снять premium', prem30:'Premium +30 дн', premBadge:'premium',
+  premStaff:'Тебе Студия доступна как админу.', premErr:'Оплата сейчас недоступна.',
+  proH:'lowsong AI Pro', proSub:'50 ⭐ Telegram Stars на 30 дней', proB1:'200 сообщений ИИ в час вместо 40', proB2:'Более умная модель ИИ: лучше понимает сложные просьбы', proB3:'Приоритет: ответы быстрее и без очереди, когда сайт загружен', proBuy:'Купить Pro · 50 ⭐', proRestore:'Уже оплачивал? Восстановить Pro', proUntil:'Pro активен до ', proOn:'Pro включён. ИИ стал умнее.', proOff:'Снять Pro', pro30:'Pro +30 дн', proBadge:'pro', proStaff:'Pro-возможности ИИ тебе доступны как админу.', proNav:'ИИ Pro',
+  adminH:'Админ-панель', studioBtn:'Студия: сделать видео', noticePh:'Сообщение всем на сайте', send:'Отправить',
+  appH:'Приложение lowsong', appHint:'Поставь lowsong на экран телефона как приложение: без адресной строки и открывается быстрее.', appBtn:'Скачать приложение',
+  changeNick:'сменить ник', logout:'выйти', ownerLogin:'вход для владельца',
+  pPhoto:'Сменить фото', pPhotoDel:'Убрать фото', pNick:'Сменить ник', pOut:'Выйти', pClose:'Закрыть',
+  themeToLight:'Светлая тема', themeToDark:'Тёмная тема',
+  welcome:'добро пожаловать в', nickPh:'Твой ник (необязательно)', enter:'Войти', install:'Установить приложение', installHint:'Чтобы установить: «Поделиться» → «На экран Домой»',
+  profile:'Профиль', play:'Играть', seek:'Перемотка',
+  online:'онлайн: ', onlineW:'Сейчас на сайте: ',
+  needAudio:'Нужен аудиофайл: mp3, wav, m4a или ogg.', loading:'Загружаю трек…', readFail:'Не получилось прочитать файл. Попробуй mp3 или m4a.',
+  processing:'Обрабатываю трек…', dlDone:'Готово, файл скачан.', dlFail:'Не получилось обработать файл. Попробуй другой формат.',
+  saved:'Сохранено в библиотеку.', saveFail:'Не удалось сохранить в этом браузере.', rev:' · реверб ', open:'Открыть', del:'Удалить',
+  searching:'Ищу…', nothing:'Ничего не нашлось.', loadingPrev:'Загружаю превью…', prevFail:'Не удалось загрузить превью.', searchFail:'Поиск сейчас недоступен.', tooOften:'Слишком часто, подожди минуту.',
+  noConn:'Нет связи с сервером.', noConn2:'Нет связи с сервером, попробуй позже.', ownerKey:'Ключ владельца:', badKey:'Неверный ключ владельца.',
+  kicked:'Тебя отключили на 10 минут.', nickTaken:'Этот ник занят, ты вошёл как гость. Выбери другой: «сменить ник» внизу.',
+  logoutAsk:'Выйти из аккаунта? Ник освободится, права админа и владельца на этом устройстве сбросятся. Библиотека треков останется.', newNick:'Новый ник:',
+  you:' (ты)', unadmin:'Снять', mkAdmin:'Админ', kick:'Кик', sec:' с', min:' мин', onlineNow:'Сейчас онлайн: ', youOwner:' · ты владелец', youAdmin:' · ты админ',
+  rOwner:'владелец', rAdmin:'админ', rUser:'пользователь', guest:'гость',
+  photoSaveFail:'Не удалось сохранить фото в этом браузере.', photoOpenFail:'Не получилось открыть картинку. Попробуй JPG или PNG.',
+  iosOther:'Открой сайт в Safari: нажми «Поделиться» → «На экран Домой».',
+  iosSafari:'В нижней панели Safari нажми «Поделиться» (квадрат со стрелкой; на новых iPhone он внутри меню «•••» справа внизу), прокрути список вниз и выбери «На экран Домой» → «Добавить».',
+  otherInstall:'В меню браузера выбери «Установить приложение» или «Добавить на главный экран».',
+  studioOnly:'Студия доступна только с premium, админам и владельцу.'
+},
+en: {
+  lkH:'Add a song', lkPh:'Paste a TikTok, YouTube, SoundCloud or Spotify link', lkAdd:'Add', lkHint:'The song plays right away and is saved to your library.', lkNone:'Nothing yet. Add a song by link on the home screen.', lkPrev:'Back', lkNext:'Next', lkBad:'Could not read this link', libH:'My library', mHome:'Home', mLib:'Library', mLang:'Язык: Русский', mMenu:'Menu', npNone:'Add a song by link', lkSave:'Save', lkUnsave:'Remove from library',
+  pick:'Pick a track', pickSub:'Upload a song below', len:'Length: ', nosound:'No sound? Check the volume and the silent switch on the side of your phone.',
+  searchH:'Track search', searchPh:'Title or artist', find:'Search', searchHint:'Finds 30-second previews. Upload the full track yourself below.',
+  aiH:'lowsong AI', aiPh:'Message lowsong AI', aiHello:'lowsong AI', aiSub:'Describe the sound or just chat', aiS1:'Make a sad slowed + reverb version', aiS2:'Add strong bass that is audible on a phone', aiS3:'Hi! What can you do?', aiErr:'AI is unavailable.', aiNew:'New chat', aiPlayer:'Player', aiOpen:'Open player', aiNote:'lowsong AI can make mistakes.', aiDisc:'lowsong is AI and can make mistakes.', aiVidBusy:'An edit is already being built. Wait for it to finish, then ask again.', aiVidNoStudio:'Could not load the Studio (Premium and a connection are required). The build was not started.', aiVidGone:'This edit file is no longer stored on this device. Ask me to build it again.', aiVidRestoring:'Loading the video…', aiTkLong:'Still working, this is taking a bit longer than usual…', aiVidText:'Text video', aiVidEdit:'Video edit', aiTkVid:'Looking at the video…|Finding the beat and rhythm…|Planning the cuts…|Setting up the edit…', aiTkFind:'Searching for a track…|Checking the results…', aiTkSound:'Choosing the sound settings…|Tuning the bass and space…|Checking the balance…', aiTkChat:'Thinking…|Putting the answer together…', aiVidLoad:'Preparing the edit…', aiVidWait:'The edit is ready to build. Come back to the site and I will start right away', aiVidDone:'Your edit is ready.', aiVidSave:'Save to Photos', aiVidDl:'Download file', aiVidFail:'Could not build the edit.', aiBug:'This is a bug inside the site, not a problem with your files.', aiVidNone:'Attach the videos to build the edit from first.', aiMenu:'Menu', aiChats:'Chats', aiNoChats:'No chats yet', aiDelQ:'Delete this chat?', aiDel:'Delete', aiAttPhoto:'Photos & videos', aiAttCam:'Camera', aiAttFile:'File (PDF, text)', aiAttAdd:'Attach', aiLook:'Take a look at the attachment', aiAttMax:'Up to 6 attachments.', aiAttBig:'File is too large.', aiAttFail:'Could not open the file.',
+  h1:'1. Track', drop:'Tap and choose a song (mp3, m4a, wav)', h2:'2. Sound', chipLoud:'Louder', chipEcho:'Echo', chipWater:'Underwater', chipReset:'Reset',
+  lSub:'Sub bass', lDist:'Distortion', chipSub:'Sub bass', chipDist:'Distortion', chipBBS:'Bass boosted + sped up', chipSR:'Slowed + reverb', chipNC:'Nightcore',
+  lSpeed:'Speed', lBass:'Bass', lReverb:'Reverb', lPan:'8D pan', lVol:'Volume', lTreble:'Treble', lEcho:'Echo', lMuffle:'Underwater',
+  dlWav:'Download WAV', saveLib:'Save to library', h3:'3. Saved', libEmpty:'Nothing here yet. Set up the sound and tap “Save to library”.',
+  premH:'Premium', premSub:'150 ⭐ Telegram Stars for 30 days',
+  premDesc:'Premium unlocks the Studio: make videos with your own text over your favorite track. Like the example above: black background, thin text, a soft fade-in and a progress bar.',
+  premB1:'16:9, 9:16 and 1:1 video, up to 4K', premB2:'Your own text, font, colors and size', premB3:'Pick a part of the track and fade the sound out at the end', premB4:'Style presets and an AI helper: describe it in words and it sets everything up',
+  premBuy:'Buy premium · 150 ⭐', premOpen:'Open the Studio', premRestore:'Already paid? Restore premium',
+  premUntil:'Premium is active until ', premOn:'Premium is on. The Studio is unlocked.', premOff:'Remove premium', prem30:'Premium +30 d', premBadge:'premium',
+  premStaff:'The Studio is available to you as an admin.', premErr:'Payments are not available right now.',
+  proH:'lowsong AI Pro', proSub:'50 ⭐ Telegram Stars for 30 days', proB1:'200 AI messages per hour instead of 40', proB2:'A smarter AI model that understands complex requests better', proB3:'Priority: faster replies with no queue when the site is busy', proBuy:'Buy Pro · 50 ⭐', proRestore:'Already paid? Restore Pro', proUntil:'Pro is active until ', proOn:'Pro is on. The AI is smarter now.', proOff:'Remove Pro', pro30:'Pro +30 d', proBadge:'pro', proStaff:'Pro AI features are available to you as an admin.', proNav:'AI Pro',
+  adminH:'Admin panel', studioBtn:'Studio: make a video', noticePh:'Message to everyone on the site', send:'Send',
+  appH:'lowsong app', appHint:'Add lowsong to your phone screen as an app: no address bar and it opens faster.', appBtn:'Get the app',
+  changeNick:'change nickname', logout:'log out', ownerLogin:'owner login',
+  pPhoto:'Change photo', pPhotoDel:'Remove photo', pNick:'Change nickname', pOut:'Log out', pClose:'Close',
+  themeToLight:'Light theme', themeToDark:'Dark theme',
+  welcome:'welcome to', nickPh:'Your nickname (optional)', enter:'Enter', install:'Install the app', installHint:'To install: “Share” → “Add to Home Screen”',
+  profile:'Profile', play:'Play', seek:'Seek',
+  online:'online: ', onlineW:'On the site now: ',
+  needAudio:'An audio file is required: mp3, wav, m4a or ogg.', loading:'Loading track…', readFail:'Could not read the file. Try mp3 or m4a.',
+  processing:'Processing track…', dlDone:'Done, file downloaded.', dlFail:'Could not process the file. Try another format.',
+  saved:'Saved to library.', saveFail:'Could not save in this browser.', rev:' · reverb ', open:'Open', del:'Delete',
+  searching:'Searching…', nothing:'Nothing found.', loadingPrev:'Loading preview…', prevFail:'Could not load the preview.', searchFail:'Search is unavailable right now.', tooOften:'Too many requests, wait a minute.',
+  noConn:'No connection to the server.', noConn2:'No connection to the server, try again later.', ownerKey:'Owner key:', badKey:'Wrong owner key.',
+  kicked:'You were disconnected for 10 minutes.', nickTaken:'This nickname is taken, you joined as a guest. Pick another: “change nickname” below.',
+  logoutAsk:'Log out? Your nickname will be freed and admin/owner rights on this device will be reset. Your track library stays.', newNick:'New nickname:',
+  you:' (you)', unadmin:'Remove', mkAdmin:'Admin', kick:'Kick', sec:' s', min:' min', onlineNow:'Online now: ', youOwner:' · you are the owner', youAdmin:' · you are an admin',
+  rOwner:'owner', rAdmin:'admin', rUser:'user', guest:'guest',
+  photoSaveFail:'Could not save the photo in this browser.', photoOpenFail:'Could not open the image. Try JPG or PNG.',
+  iosOther:'Open the site in Safari: tap “Share” → “Add to Home Screen”.',
+  iosSafari:'In the Safari bottom bar tap “Share” (square with an arrow; on newer iPhones it is inside the “•••” menu at the bottom right), scroll down and choose “Add to Home Screen” → “Add”.',
+  otherInstall:'In the browser menu choose “Install app” or “Add to Home screen”.',
+  studioOnly:'The Studio is only available with premium, to admins and the owner.'
+}};
+let lang = 'en'; try { if (localStorage.getItem('lowsong_lang') === 'ru') lang = 'ru'; } catch (e) {} // по умолчанию всегда английский
+const t = k => (LANG[lang] && LANG[lang][k]) || LANG.en[k] || k;
+let theme = 'dark'; try { if (localStorage.getItem('lowsong_theme') === 'light') theme = 'light'; } catch (e) {}
+function applyTheme() {
+  if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light'); else document.documentElement.removeAttribute('data-theme');
+  const m = $('metaTheme'); if (m) m.content = theme === 'light' ? '#ffffff' : '#000000';
+  $('pTheme').textContent = theme === 'light' ? t('themeToDark') : t('themeToLight');
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(el.dataset.i));
+  document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); el.setAttribute('data-placeholder', t(el.dataset.ph)); });
+  document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria)));
+  const other = lang === 'ru' ? 'EN' : 'RU';
+  $('langBtn').textContent = other; $('langBtnW').textContent = other;
+  if (typeof onlineN === 'number') showOnline();
+  applyTheme();
+  if (typeof lastUsers !== 'undefined' && lastUsers) renderUsers(lastUsers);
+  if (typeof me !== 'undefined') { $('pRole').textContent = roleName(me.role) }
+  if (!$('installHint').hidden) {} // текст подсказки уже обновлён через data-i
+}
+function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('lowsong_lang', lang); } catch (e) {} applyLang(); }
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/* ---------- онлайн, роли, админка ---------- */
+const hex = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+const tok = (() => { try { let t = localStorage.getItem('lowsong_token'); if (!t) { t = hex(); localStorage.setItem('lowsong_token', t); } return t; } catch (e) { return hex(); } })();
+let nick = ''; try { nick = localStorage.getItem('lowsong_nick') || ''; } catch (e) {}
+$('nick').value = nick;
+let ws = null, me = { id: '', role: 'user' }, entered = false, kicked = false, tries = 0, opened = false;
+const wsSend = o => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
+let pendingKey = '';
+const okey = () => { try { return localStorage.getItem('lowsong_okey') || ''; } catch (e) { return ''; } };
+const hello = () => wsSend({ t: 'hello', token: tok, name: nick, key: okey() || undefined });
+let autoIn = false; try { autoIn = localStorage.getItem('lowsong_in') === '1'; } catch (e) {}
+if (autoIn) { entered = true; $('welcome').style.display = 'none'; } // уже входил раньше: экран приветствия не показываем
+let reconT = 0;
+function connect() {
+  if (location.protocol === 'file:' || kicked) return;
+  clearTimeout(reconT);
+  if (ws && ws.readyState <= 1) return; // уже подключены или подключаемся: второе соединение не нужно
+  let w; try { w = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws'); } catch (e) { return; }
+  ws = w;
+  w.onopen = () => { opened = true; tries = 0; if (entered) hello(); };
+  w.onmessage = e => { try { onMsg(JSON.parse(e.data)); } catch (err) {} };
+  w.onclose = () => { if (ws !== w) return; if (!kicked && (opened || tries < 3)) reconT = setTimeout(connect, Math.min(15000, 1500 * ++tries)); };
+}
+let onlineN = null, lastUsers = null;
+function showOnline() { $('online').textContent = t('online') + onlineN; $('onlineW').textContent = t('onlineW') + onlineN; }
+let noticeTimer;
+function showNotice(text) {
+  const n = $('notice'); n.textContent = text; n.hidden = false;
+  clearTimeout(noticeTimer); noticeTimer = setTimeout(() => n.hidden = true, 12000);
+}
+$('notice').onclick = () => $('notice').hidden = true;
+function onMsg(m) {
+  if (m.t === 'count') { onlineN = m.n; showOnline(); }
+  else if (m.t === 'me') { me = m; paintAvs(); if (m.role === 'owner' && pendingKey) { try { localStorage.setItem('lowsong_okey', pendingKey); } catch (e) {} pendingKey = ''; } $('admin').hidden = m.role === 'user'; $('ownerLink').parentElement.hidden = m.role === 'owner'; }
+  else if (m.t === 'users') { lastUsers = m.list; renderUsers(m.list); }
+  else if (m.t === 'notice') showNotice((m.from ? m.from + ': ' : '') + m.text);
+  else if (m.t === 'kicked') { kicked = true; showNotice(t('kicked')); }
+  else if (m.t === 'authfail') { if (pendingKey) { showNotice(t('badKey')); pendingKey = ''; } else { try { localStorage.removeItem('lowsong_okey'); } catch (e) {} } }
+  else if (m.t === 'loggedout') wipeAndReload();
+  else if (m.t === 'nickTaken') { showNotice(t('nickTaken')); nick = ''; try { localStorage.removeItem('lowsong_nick'); } catch (e) {} $('nick').value = ''; paintAvs(); }
+}
+const roleName = r => r === 'owner' ? t('rOwner') : r === 'admin' ? t('rAdmin') : t('rUser');
+const ROLE = { get owner() { return t('rOwner'); }, get admin() { return t('rAdmin'); }, user: '' };
+function renderUsers(list) {
+  $('adminInfo').textContent = t('onlineNow') + list.length + (me.role === 'owner' ? t('youOwner') : t('youAdmin'));
+  const rank = { owner: 0, admin: 1, user: 2 };
+  list.sort((a, b) => rank[a.role] - rank[b.role]);
+  $('users').innerHTML = '';
+  list.forEach(u => {
+    const row = document.createElement('div'); row.className = 'item';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const b = document.createElement('b'); b.textContent = u.name + (u.id === me.id ? t('you') : '');
+    if (ROLE[u.role]) { const t = document.createElement('span'); t.className = 'badge'; t.textContent = ROLE[u.role]; b.append(t); }
+    const sm = document.createElement('small'); sm.textContent = 'id ' + u.id + ' · ' + (u.age < 60 ? u.age + t('sec') : Math.floor(u.age / 60) + t('min'));
+    meta.append(b, sm); row.append(meta);
+    if (u.id !== me.id && u.role !== 'owner') {
+      if (me.role === 'owner') row.append(mkBtn(u.role === 'admin' ? t('unadmin') : t('mkAdmin'), () => wsSend({ t: 'role', id: u.id, role: u.role === 'admin' ? 'user' : 'admin' })));
+      if (me.role === 'owner' || u.role === 'user') row.append(mkBtn(t('kick'), () => wsSend({ t: 'kick', id: u.id })));
+    }
+    $('users').append(row);
+  });
+}
+$('noticeBtn').onclick = () => { const t = $('noticeText').value.trim(); if (t) { wsSend({ t: 'notice', text: t }); $('noticeText').value = ''; } };
+$('ownerLink').onclick = e => {
+  e.preventDefault();
+  if (!ws || ws.readyState !== 1) return showNotice(t('noConn'));
+  const k = prompt(t('ownerKey')); if (k) { pendingKey = k; wsSend({ t: 'auth', key: k }); }
+};
+$('enter').onclick = () => {
+  nick = $('nick').value.trim().slice(0, 20);
+  try { localStorage.setItem('lowsong_nick', nick); } catch (e) {}
+  entered = true; try { localStorage.setItem('lowsong_in', '1'); } catch (e) {} hello(); paintAvs();
+  $('welcome').classList.add('out');
+};
+function wipeAndReload() {
+  ['lowsong_token', 'lowsong_nick', 'lowsong_in', 'lowsong_okey', 'lowsong_avatar'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  location.reload();
+}
+$('logoutLink').onclick = e => {
+  e.preventDefault();
+  if (!ws || ws.readyState !== 1) return showNotice(t('noConn2'));
+  if (!confirm(t('logoutAsk'))) return;
+  kicked = true; // не переподключаться
+  wsSend({ t: 'logout' }); setTimeout(wipeAndReload, 3000);
+};
+$('nickLink').onclick = e => {
+  e.preventDefault();
+  const n = prompt(t('newNick'), nick); if (n === null) return;
+  nick = n.trim().slice(0, 20); try { localStorage.setItem('lowsong_nick', nick); } catch (err) {}
+  $('nick').value = nick; hello(); paintAvs();
+};
+$('nick').addEventListener('keydown', e => e.key === 'Enter' && $('enter').click());
+/* ---------- профиль и аватарка (фото хранится на этом устройстве) ---------- */
+let avatar = ''; try { avatar = localStorage.getItem('lowsong_avatar') || ''; } catch (e) {}
+function paintAv(el) {
+  if (avatar) { el.style.backgroundImage = 'url("' + avatar + '")'; el.textContent = ''; }
+  else { el.style.backgroundImage = ''; el.textContent = ((me.name || nick || '').trim()[0] || '♪').toUpperCase(); }
+}
+function paintAvs() { paintAv($('avBtn')); paintAv($('pAv')); }
+function openProfile() {
+  paintAvs();
+  $('pName').textContent = me.name || nick || t('guest');
+  $('pRole').textContent = roleName(me.role);
+  applyTheme();
+  $('profile').hidden = false;
+}
+$('avBtn').onclick = openProfile;
+$('pClose').onclick = () => $('profile').hidden = true;
+$('profile').onclick = e => { if (e.target === $('profile')) $('profile').hidden = true; };
+$('pNick').onclick = () => { $('profile').hidden = true; $('nickLink').click(); };
+$('pOut').onclick = () => { $('profile').hidden = true; $('logoutLink').click(); };
+$('avPick').onclick = () => $('avFile').click();
+$('avFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const url = URL.createObjectURL(f);
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const n = 256, c = document.createElement('canvas'); c.width = c.height = n;
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
+    URL.revokeObjectURL(url);
+    avatar = c.toDataURL('image/jpeg', .85);
+    try { localStorage.setItem('lowsong_avatar', avatar); } catch (err) { showNotice(t('photoSaveFail')); }
+    paintAvs();
+  } catch (err) { showNotice(t('photoOpenFail')); }
+};
+$('avDel').onclick = () => { avatar = ''; try { localStorage.removeItem('lowsong_avatar'); } catch (e) {} paintAvs(); };
+paintAvs();
+/* ---------- приложение (PWA) ---------- */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (/iP(hone|ad|od)/.test(navigator.userAgent) && !standalone) $('installHint').hidden = false;
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installBtn').hidden = false; });
+$('installBtn').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('installBtn').hidden = true; };
+if (!standalone) $('appCard').hidden = false; // кнопка на самой странице (экран приветствия возвращавшимся не показывается)
+addEventListener('appinstalled', () => { $('appCard').hidden = true; });
+$('installBtn2').onclick = async () => {
+  if (installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('installBtn').hidden = true; return; }
+  $('appHint').textContent = IOS
+    ? (/CriOS|FxiOS|EdgiOS|YaBrowser/.test(navigator.userAgent) ? t('iosOther') : t('iosSafari'))
+    : t('otherInstall');
+};
 
-/* ---- keyboard: the chat always fits the visible area ---- */
-function fit(){const v=window.visualViewport,a=$('aiApp');if(!v)return;a.style.height=v.height+'px';a.style.transform='translateY('+v.offsetTop+'px)';a.classList.toggle('kb',window.innerHeight-v.height>120)}
-if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);fit()}
-
-/* ---- drawer + chat threads (stored on this device) ---- */
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const newThread=()=>({id:uid(),title:'',ts:0,msgs:[]});
-let chats=[];try{chats=JSON.parse(localStorage.getItem('loweditChats')||'[]').filter(c=>c&&c.id&&Array.isArray(c.msgs)&&c.msgs.length)}catch(e){}
-chats.sort((a,b)=>b.ts-a.ts);
-let cur=newThread(),busy=false,atts=[],ctl=null;
-const persist=()=>{chats=chats.slice(0,30);for(let i=0;i<4;i++){try{localStorage.setItem('loweditChats',JSON.stringify(chats));return}catch(e){chats=chats.slice(0,Math.max(1,chats.length-5))}}};
-function saveThread(){cur.msgs=cur.msgs.slice(-60);cur.ts=Date.now();if(!cur.title){const f=cur.msgs.find(m=>m.role==='u');cur.title=((f&&(f.show||f.text))||'Chat').replace(/\s+/g,' ').trim().slice(0,40)}if(!chats.includes(cur))chats.unshift(cur);else chats.sort((a,b)=>b.ts-a.ts);persist();renderChatList()}
-function renderChatList(){const box=$('dChats');box.innerHTML='';$('dNone').hidden=chats.length>0;
-  chats.forEach(c=>{const r=document.createElement('div');r.className='crow'+(c===cur?' on':'');const b=document.createElement('button');b.className='ct';b.textContent=c.title||'Chat';b.onclick=()=>{if(busy)return;cur=c;render();drawerClose();renderChatList()};
-    const x=document.createElement('button');x.className='cx';x.setAttribute('aria-label','Delete');x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    x.onclick=()=>{if(busy||!confirm(t('delQ')))return;chats=chats.filter(z=>z!==c);persist();if(cur===c){cur=newThread();render()}renderChatList()};r.append(b,x);box.appendChild(r)})}
-const drawer=$('drawer');
-function drawerOpen(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();renderChatList();drawer.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>drawer.classList.add('open')))}
-function drawerClose(){drawer.classList.remove('open');setTimeout(()=>{if(!drawer.classList.contains('open'))drawer.hidden=true},230)}
-$('aiMenu').onclick=drawerOpen;$('drClose').onclick=$('drScrim').onclick=drawerClose;
-function newChat(){if(busy)return;if(cur.msgs.length)cur=newThread();render();renderChatList();drawerClose();$('aiIn').focus()}
-$('aiNew').onclick=$('dNew').onclick=newChat;
-
-/* ---- messages: look and behaviour taken from lowend AI ---- */
-const ACT_ICONS={copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',share:'<svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',speak:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 2 2v3h5.5a2 2 0 0 1 2 2.3l-1 6.5A2 2 0 0 1 17.5 20H7"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-2-2v-3H5.5a2 2 0 0 1-2-2.3l1-6.5A2 2 0 0 1 6.5 4H17"/></svg>',redo:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/></svg>'};
-const col=$('aiCol'),feed=$('aiFeed');
-const toBottom=force=>{if(force===true||feed.scrollHeight-feed.scrollTop-feed.clientHeight<140)feed.scrollTop=feed.scrollHeight};
-function thinkSteps(text,hasVid){ // что ИИ сейчас делает: фразы меняются сами, как «Размышляю…» у Claude; на русском за каждой русской фразой идёт английская
-  const x=String(text).toLowerCase(),k=hasVid||/эдит|слайд|клип|видео|водян|edit|video|clip|watermark/.test(x)?'tkVid':'tkChat';
-  const en=LANG.en[k].split('|');if(lang!=='ru')return en;
-  const ru=LANG.ru[k].split('|'),out=[];ru.forEach((x,i)=>{out.push(x);if(en[i])out.push(en[i])});return out}
-function thinkEl(first,steps){ // строка хода работы: точки слева и переливающийся текст; «N / M» рисует полоску прогресса
-  const d=document.createElement('div');d.className='msg a think';d.setAttribute('role','status');d.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b></b><span class="pbar" hidden><i></i></span>';
-  const b=d.querySelector('b'),bar=d.querySelector('.pbar');let i=0,timer=0,sw=0,lt=0;b.textContent=steps&&steps.length?steps[0]:first;
-  const put=x=>{clearTimeout(sw);b.style.opacity=0;sw=setTimeout(()=>{b.textContent=x;b.style.opacity=1},180)};
-  if(steps&&steps.length>1)timer=setInterval(()=>{i=Math.min(i+1,steps.length-1);put(steps[i]);if(i===steps.length-1)clearInterval(timer)},2400);
-  if(steps)lt=setTimeout(()=>{if(d.isConnected)d.set(t('tkLong'))},25000);
-  d.set=x=>{clearInterval(timer);const m=/(\d+)\s*\/\s*(\d+)/.exec(String(x));
-    if(m&&+m[2]>0){clearTimeout(sw);b.style.opacity=1;b.textContent=x;bar.hidden=false;bar.firstChild.style.width=Math.min(100,+m[1]/+m[2]*100)+'%'}
-    else{bar.hidden=true;put(x)}};
-  const rm=d.remove.bind(d);d.remove=()=>{clearInterval(timer);clearTimeout(sw);clearTimeout(lt);rm()};return d}
-function tile(a){const d=document.createElement('div');if(a.src){d.className='att';const i=document.createElement('img');i.src=a.src;i.alt='';d.appendChild(i)}else{d.className='att file';d.innerHTML='<b></b><span class="n"></span>';d.firstChild.textContent=(a.k||'file').toUpperCase().slice(0,5);d.lastChild.textContent=a.n||''}if(a.num){const nb=document.createElement('span');nb.className='nb';nb.textContent=a.num;d.appendChild(nb)}return d}
-/* номера видео считаются внутри чата: так их и называет человек, и так их видит ИИ */
-const chatFiles=()=>{const o=[];cur.msgs.forEach(m=>(m.atts||[]).forEach(a=>{if(a.name&&!o.includes(a.name))o.push(a.name)}));return o};
-function drawUser(m){const d=document.createElement('div');d.className='msg u';
-  if(m.atts&&m.atts.length){const w=document.createElement('div');w.className='ai-thumbs';if(!m.show)w.style.marginBottom='0';const cf=chatFiles();m.atts.forEach(a=>w.appendChild(tile({...a,num:cf.indexOf(a.name)+1||''})));d.appendChild(w)}
-  if(m.show)d.appendChild(document.createTextNode(m.show));col.appendChild(d)}
-function videoBlock(name){const u='/api/v/'+name+'?k='+tok,w=document.createElement('div');w.className='ai-vid';
-  const v=document.createElement('video');v.src=u;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.addEventListener('loadedmetadata',()=>toBottom(true),{once:true});w.appendChild(v);
-  const row=document.createElement('div');row.className='ai-tags';
-  try{if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.mp4',{type:'video/mp4'})]})){const sv=document.createElement('button');sv.className='ai-tag';sv.textContent=t('vidSave');
-    sv.onclick=async()=>{try{const bl=await(await fetch(u)).blob();await navigator.share({files:[new File([bl],name.replace(/^\w+?_/,''),{type:'video/mp4'})]})}catch(e){}};row.appendChild(sv)}}catch(e){}
-  const a=document.createElement('a');a.href=u+'&dl=1';a.download=name;a.className='ai-tag';a.textContent=t('dl')+name.replace(/^\w+?_/,'');row.appendChild(a);w.appendChild(row);return w}
-function refreshActs(){ // подпись «может ошибаться» и «ещё раз» только у последнего ответа ИИ
-  const all=[...col.querySelectorAll('.ai-acts')].filter(a=>!a.parentNode.hidden),last=all[all.length-1];
-  col.querySelectorAll('.ai-disc').forEach(x=>x.style.display=x.parentNode.querySelector('.ai-acts')===last?'':'none');
-  col.querySelectorAll('.ai-acts .rg').forEach(x=>x.style.display=x.parentNode===last?'':'none')}
-function actsEl(m){
-  const w=document.createElement('div'),f=document.createElement('div');w.className='ai-acts';f.className='ai-disc';f.textContent=t('disc');
-  const mk=(ic,label,fn,cls)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ACT_ICONS[ic];b.setAttribute('aria-label',label);if(cls)b.className=cls;b.onclick=()=>fn(b);w.appendChild(b);return b};
-  const flash=(b,ic)=>{b.innerHTML=ACT_ICONS.ok;setTimeout(()=>{b.innerHTML=ACT_ICONS[ic]},1500)};
-  const copyText=async x=>{try{await navigator.clipboard.writeText(x);return true}catch(e){const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}a.remove();return ok}};
-  mk('copy','Copy',async b=>{if(await copyText(m.text))flash(b,'copy')});
-  mk('share','Share',async b=>{try{if(navigator.share)await navigator.share({text:m.text});else if(await copyText(m.text))flash(b,'share')}catch(e){}});
-  let speaking=false;
-  mk('speak','Read aloud',b=>{if(!('speechSynthesis' in window))return;if(speaking){speechSynthesis.cancel();return}
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m.text);u.lang=/[а-яё]/i.test(m.text)?'ru-RU':'en-US';
-    const end=()=>{speaking=false;b.innerHTML=ACT_ICONS.speak};u.onend=end;u.onerror=end;speaking=true;b.innerHTML=ACT_ICONS.stop;speechSynthesis.speak(u)});
-  const up=mk('up','Good answer',()=>vote('up')),down=mk('down','Bad answer',()=>vote('down'));
-  const paint=()=>{up.classList.toggle('on',m.fb==='up');down.classList.toggle('on',m.fb==='down')};
-  function vote(v){m.fb=m.fb===v?'':v;paint();if(cur.msgs.includes(m))saveThread()}
-  paint();
-  mk('redo','Regenerate',()=>{if(busy||cur.msgs[cur.msgs.length-1]!==m)return;retry()},'rg');
-  const box=document.createElement('div');box.append(w,f);return box}
-function msgA(m){const d=document.createElement('div');d.className='msg a'+(m.err?' err':'');const tx=document.createElement('span');tx.textContent=m.text||'';d.appendChild(tx);
-  (m.videos||[]).forEach(n=>d.appendChild(videoBlock(n)));if(m.text&&!m.err&&m.role==='a')d.appendChild(actsEl(m));return d}
-function render(){col.innerHTML='';
-  if(!cur.msgs.length){const e=document.createElement('div');e.className='ai-empty';e.innerHTML='<h1></h1><p></p><div class="ai-sug"></div>';e.querySelector('h1').textContent=t('hello');e.querySelector('p').textContent=t('sub');
-    ['s1','s2','s3'].forEach(k=>{const b=document.createElement('button');b.textContent=t(k);b.onclick=()=>{$('aiIn').value=t(k);submit()};e.querySelector('.ai-sug').appendChild(b)});col.appendChild(e)}
-  else cur.msgs.forEach(m=>m.role==='u'?drawUser(m):col.appendChild(msgA(m)));
-  refreshActs();toBottom(true)}
-
-/* ---- composer ---- */
-const inp=$('aiIn');
-function upd(){const has=!!inp.value.trim()||atts.some(a=>a.name);const s=$('aiSend');s.classList.toggle('stop',busy);s.setAttribute('aria-label',busy?t('stop'):t('send'));s.disabled=busy?false:(!has||atts.some(a=>!a.name&&!a.failed))}
-inp.oninput=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,140)+'px';upd()};
-inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();if(!busy)submit()}});
-$('aiPlus').onclick=()=>$('flMedia').click();
-function redrawAtts(){const box=$('aiAtts');box.innerHTML='';const base=chatFiles().length;atts.forEach((a,i)=>{const d=tile({src:a.src,n:a.orig,k:a.kind,num:base+i+1});if(!a.name)d.classList.add('load');const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Remove');x.onclick=()=>{try{a.xhr&&a.xhr.abort()}catch(e){}atts=atts.filter(z=>z!==a);redrawAtts();upd()};d.appendChild(x);if(!a.name){const v=document.createElement('span');v.className='vb';v.textContent=(a.pct||0)+'%';d.appendChild(v)}box.appendChild(d)})}
-function onFiles(inputEl){for(const f of inputEl.files){const ext=((f.name.match(/\.(\w{1,5})$/)||[])[1]||(f.type.split('/')[1]||'file')).toLowerCase();
-  const a={orig:f.name,kind:ext,src:f.type.startsWith('image/')?URL.createObjectURL(f):'',pct:0};atts.push(a);
-  const x=new XMLHttpRequest();a.xhr=x;x.open('POST','/api/upload?name='+encodeURIComponent(f.name));x.setRequestHeader('Authorization','Bearer '+tok);
-  x.upload.onprogress=e=>{a.pct=Math.round(e.loaded/(e.total||1)*100);redrawAtts()};
-  x.onload=()=>{try{a.name=JSON.parse(x.responseText).name}catch(e){atts=atts.filter(z=>z!==a);toast(f.name+': '+t('err'))}redrawAtts();upd()};
-  x.onerror=()=>{atts=atts.filter(z=>z!==a);redrawAtts();toast(f.name+': '+t('err'));upd()};x.send(f)}
-  inputEl.value='';redrawAtts();upd()}
-$('flMedia').onchange=()=>onFiles($('flMedia'));
-
-/* ---- send + stream ---- */
-$('aiSend').onclick=()=>{if(busy){try{ctl&&ctl.abort()}catch(e){}return}submit()};
-function submit(){if(busy)return;const text=inp.value.trim(),ready=atts.filter(a=>a.name);if(!text&&!ready.length)return;
-  const um={role:'u',text:text||(lang==='ru'?'Посмотри видео':'Take a look at the videos'),show:text,atts:ready.map(a=>({n:a.orig,k:a.kind,name:a.name}))};
-  atts=[];redrawAtts();inp.value='';inp.style.height='auto';go(um)}
-function retry(){if(busy)return;while(cur.msgs.length&&cur.msgs[cur.msgs.length-1].role==='a')cur.msgs.pop();const u=cur.msgs.pop();if(!u)return;go(u)}
-function reveal(tx){ // слова плавно проявляются по очереди, как в Claude
-  const q=[];let tm=0,idleCb=null;
-  const pump=()=>{tm=0;const per=Math.max(2,Math.ceil(q.length/60));for(let k=0;k<per&&q.length;k++){const w=document.createElement('span');w.className='ai-w';w.textContent=q.shift();tx.appendChild(w)}toBottom();if(q.length)tm=setTimeout(pump,18);else if(idleCb){const f=idleCb;idleCb=null;f()}};
-  return{push(s){q.push(...String(s).split(/(\s+)/).filter(Boolean));if(!tm)tm=setTimeout(pump,0)},whenIdle(f){if(!q.length&&!tm)f();else idleCb=f}}}
-async function go(um){
-  const hist=cur.msgs.map(x=>({role:x.role,text:x.text||''}));
-  cur.msgs.push(um);render();busy=true;upd();
-  let th=thinkEl('',thinkSteps(um.text,(um.atts||[]).length>0));col.appendChild(th);toBottom(true);
-  let A=null,R=null,txt='',vids=[],newPara=false,failed='';ctl=new AbortController();
-  const dropTh=()=>{if(th){th.remove();th=null}};
-  const showTh=x=>{if(!th){th=thinkEl(x,null);col.appendChild(th)}else th.set(x);toBottom()};
-  const ensureA=()=>{if(!A){const d=document.createElement('div');d.className='msg a';const tx=document.createElement('span');d.appendChild(tx);col.appendChild(d);A={d,tx};R=reveal(tx)}return A};
-  try{
-    const r=await api('/api/chat',{method:'POST',signal:ctl.signal,body:JSON.stringify({message:um.text,history:hist,files:chatFiles()})});
-    if(!r.ok){let e=t('err');try{e=(await r.json()).error||e}catch(x){}failed=e}
-    else{const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
-      for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
-        for(const l of ls){if(!l)continue;let o;try{o=JSON.parse(l)}catch(x){continue}
-          if(o.t==='delta'||o.t==='say'){dropTh();ensureA();let x=o.text;if(newPara&&txt){x='\n\n'+x;newPara=false}else if(o.t==='say'&&txt)x='\n\n'+x;txt+=x;R.push(x)}
-          else if(o.t==='turn')newPara=true;
-          else if(o.t==='step')showTh(t(o.k)+'…');
-          else if(o.t==='progress')showTh(t('ffmpeg')+'… '+o.done+' / '+o.total+' '+(lang==='ru'?'с':'s'));
-          else if(o.t==='video'){dropTh();vids.push(o.name);ensureA().d.appendChild(videoBlock(o.name));toBottom(true)}
-          else if(o.t==='done')dropTh()}}}
-  }catch(e){if(!(e&&e.name==='AbortError'))failed=t('lost')}
-  dropTh();ctl=null;busy=false;
-  if(failed&&!txt&&!vids.length){saveThread();col.appendChild(msgA({role:'a',text:failed,err:true}))}
-  else if(txt||vids.length){const m={role:'a',text:txt,videos:vids};cur.msgs.push(m);saveThread();
-    if(A&&txt)R.whenIdle(()=>{A.d.appendChild(actsEl(m));refreshActs();toBottom()})}
-  else saveThread();
-  upd();toBottom()}
-render();applyLang();paintAvs();
-if(localStorage.getItem('lowedit_in')==='1'){$('welcome').classList.add('out');hello()}
-</script></body></html>
+$('pTheme').onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('lowsong_theme', theme); } catch (e) {} applyTheme(); };
+$('langBtn').onclick = toggleLang; $('langBtnW').onclick = toggleLang;
+// Приближение отключено везде: сайт и приложение. iOS игнорирует user-scalable=no, поэтому щипок и двойной тап гасим ещё и в JS
+['gesturestart', 'gesturechange', 'gestureend'].forEach(n => document.addEventListener(n, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
+/* ---------- песни: ссылки, обложка, сохранённое ---------- */
+const LKN = { yt: 'YouTube', sc: 'SoundCloud', sp: 'Spotify', tt: 'TikTok' };
+const lkKey = x => x.type + ':' + x.ref;
+let lib = [], curT = null;
+try { lib = JSON.parse(localStorage.getItem('lowsong_lib') || '[]').filter(x => x && x.k && x.type && x.ref); } catch (e) {}
+try { const c = JSON.parse(localStorage.getItem('lowsong_cur') || 'null'); if (c && c.k && c.type && c.ref) curT = c; } catch (e) {}
+const persist = () => { try { localStorage.setItem('lowsong_lib', JSON.stringify(lib)); localStorage.setItem('lowsong_cur', JSON.stringify(curT)); } catch (e) {} };
+const lkSrc = x => ({ yt: 'https://www.youtube.com/embed/' + x.ref + '?autoplay=1', sc: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(x.ref) + '&auto_play=true', sp: 'https://open.spotify.com/embed/' + x.ref, tt: 'https://www.tiktok.com/embed/v2/' + x.ref }[x.type]);
+const inLib = x => !!x && lib.some(y => y.k === x.k);
+const libIdx = () => curT ? lib.findIndex(y => y.k === curT.k) : -1;
+const refreshed = new Set();
+async function refreshThumb(x) { // ссылки на обложки TikTok устаревают: берём свежую один раз за сессию
+  if (refreshed.has(x.k)) return; refreshed.add(x.k);
+  try {
+    const j = await (await fetch('/api/resolve?url=' + encodeURIComponent(x.url))).json();
+    if (j.track && j.track.thumb) { [x, ...lib.filter(y => y.k === x.k), ...(curT && curT.k === x.k ? [curT] : [])].forEach(o => { o.thumb = j.track.thumb; }); persist(); paintCover(); renderLib(); }
+  } catch (e) {}
+}
+function paintCover() { // обложка и название меняются на те, что у текущей песни
+  const x = curT, img = $('coverImg'), c = $('cover');
+  $('npTitle').textContent = x ? (x.title || x.url) : t('npNone');
+  $('npSub').textContent = x ? (x.author ? x.author + ' · ' : '') + LKN[x.type] : '';
+  if (x && x.thumb) { c.classList.add('has'); img.referrerPolicy = 'no-referrer'; img.onerror = () => { c.classList.remove('has'); refreshThumb(x); }; img.src = x.thumb; }
+  else { img.removeAttribute('src'); c.classList.remove('has'); }
+  const hb = $('npHeart'); hb.textContent = inLib(x) ? '♥' : '♡'; hb.disabled = !x; hb.setAttribute('aria-label', t(inLib(x) ? 'lkUnsave' : 'lkSave'));
+  const i = libIdx(); $('npPlay').disabled = !x; $('lkPrev').disabled = i <= 0; $('lkNext').disabled = !lib.length || (i >= 0 && i >= lib.length - 1);
+}
+function renderLib() {
+  $('dLibN').textContent = lib.length || ''; $('lkNone').hidden = lib.length > 0;
+  const box = $('lkList'); box.innerHTML = '';
+  lib.forEach(x => {
+    const row = document.createElement('div'); row.className = 'item' + (curT && curT.k === x.k ? ' on' : ''); row.style.cursor = 'pointer';
+    let th;
+    if (x.thumb) { th = document.createElement('img'); th.alt = ''; th.referrerPolicy = 'no-referrer'; th.onerror = () => { th.style.visibility = 'hidden'; refreshThumb(x); }; th.src = x.thumb; } else th = document.createElement('div');
+    th.className = 'lkth';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const b = document.createElement('b'); b.textContent = x.title || x.url;
+    const sm = document.createElement('small'); sm.textContent = (x.author ? x.author + ' · ' : '') + LKN[x.type];
+    meta.append(b, sm);
+    const d = document.createElement('button'); d.className = 'btn ghost sm'; d.textContent = '✕'; d.setAttribute('aria-label', 'Delete');
+    d.onclick = e => { e.stopPropagation(); lib = lib.filter(y => y.k !== x.k); persist(); paintCover(); renderLib(); };
+    row.onclick = () => { playT(x); view('home'); };
+    row.append(th, meta, d); box.appendChild(row);
+  });
+}
+function playT(x) {
+  curT = x; persist(); paintCover();
+  const f = document.createElement('iframe'), box = $('lkPlayer');
+  f.className = 'pf ' + x.type; f.src = lkSrc(x); f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true;
+  box.innerHTML = ''; box.appendChild(f); renderLib();
+}
+const drawer = $('drawer');
+function drawerOpen() { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); drawer.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('open'))); }
+function drawerClose() { drawer.classList.remove('open'); setTimeout(() => { if (!drawer.classList.contains('open')) drawer.hidden = true; }, 240); }
+function view(v) { $('vHome').hidden = v !== 'home'; $('vLib').hidden = v !== 'lib'; $('dHome').classList.toggle('on', v === 'home'); $('dLib').classList.toggle('on', v === 'lib'); drawerClose(); }
+$('menuBtn').onclick = drawerOpen; $('drClose').onclick = $('drScrim').onclick = drawerClose;
+$('dHome').onclick = () => view('home'); $('dLib').onclick = () => view('lib');
+$('dProf').onclick = () => { drawerClose(); openProfile(); }; $('dLang').onclick = () => { toggleLang(); drawerClose(); };
+$('lkForm').onsubmit = async e => {
+  e.preventDefault(); const u = $('lkUrl').value.trim(); if (!u) return;
+  const btn = $('lkAdd'); btn.disabled = true;
+  try {
+    const r = await fetch('/api/resolve?url=' + encodeURIComponent(u)), j = await r.json();
+    if (!r.ok || !j.track) throw 0;
+    const x = { ...j.track }; delete x.id; x.k = lkKey(x);
+    const old = lib.find(y => y.k === x.k);
+    if (old) { old.thumb = x.thumb || old.thumb; old.title = x.title || old.title; old.author = x.author || old.author; } else lib.unshift(x);
+    $('lkUrl').value = ''; playT(old || x); view('home');
+  } catch (err) { showNotice(t('lkBad')); }
+  btn.disabled = false;
+};
+$('npHeart').onclick = () => {
+  if (!curT) return; const i = lib.findIndex(y => y.k === curT.k);
+  if (i >= 0) lib.splice(i, 1); else lib.unshift({ ...curT });
+  persist(); paintCover(); renderLib();
+};
+$('npPlay').onclick = () => { if (curT) playT(curT); };
+$('lkPrev').onclick = () => { const i = libIdx(); if (i > 0) playT(lib[i - 1]); };
+$('lkNext').onclick = () => { const i = libIdx(), n = lib[i + 1]; if (n) playT(n); else if (i < 0 && lib[0]) playT(lib[0]); };
+paintCover(); renderLib();
+applyLang();
+connect();
+</script>
+</body>
+</html>
