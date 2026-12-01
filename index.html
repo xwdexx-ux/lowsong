@@ -262,6 +262,25 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
 #lkList .item.on b{color:var(--a)}
 #vHome .cover{margin-bottom:0}
 #lkPlayer{margin-top:12px}
+.menub{display:none}header{position:relative;z-index:2}.wrap{padding-bottom:190px}
+#vLib{margin:-96px -16px 0;padding:96px 16px 0;background:linear-gradient(var(--track),var(--glass) 150px,transparent 340px)}
+.lhead h1{font:800 32px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--text);margin-top:36px}
+.lhead .hint{margin-top:4px}
+.lctl{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin:14px 0 18px}
+.lctl .shuf{background:none;border:0;color:var(--text);padding:6px;cursor:pointer}.lctl .shuf svg{width:30px;height:30px}
+.pall{width:60px;height:60px;border-radius:50%;border:0;background:var(--playbg);color:var(--playfg);font-size:24px;cursor:pointer;padding:0 0 0 3px}
+.addrow{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:0;border:0;background:none;color:var(--text);font:600 17px "Instrument Sans",sans-serif;cursor:pointer;text-align:left}
+.addrow i{width:56px;height:56px;border-radius:4px;background:var(--track);display:grid;place-items:center;font:300 34px/1 sans-serif;font-style:normal;color:var(--muted)}
+.lkth{width:56px;height:56px;border-radius:4px}
+#lkList .item{border-top:0;padding:7px 0}#lkList .item b{font-size:17px}#lkList .item.on b{color:var(--text);text-decoration:underline}
+.dots{flex:none;background:none;border:0;color:var(--muted);font-size:24px;padding:6px 8px;cursor:pointer}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:var(--ink);padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--muted);font:500 11px "Instrument Sans",sans-serif;cursor:pointer;padding:4px 0;margin:0}
+.tab.on{color:var(--text)}.tab svg{width:26px;height:26px}
+#mini{position:fixed;left:8px;right:8px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:59;display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:var(--track);cursor:pointer;max-width:544px;margin:0 auto}
+#mini[hidden]{display:none}#mini img{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#161616}
+#mini .meta{flex:1;min-width:0}#mini b,#mini small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mini button{background:none;border:0;color:var(--text);font-size:24px;padding:6px 8px;cursor:pointer;margin:0}
 </style>
 </head>
 <body>
@@ -281,11 +300,6 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
   <div class="grid">
     <div>
       <div id="vHome">
-      <section class="card" aria-label="Links" style="margin-bottom:18px">
-        <h2 data-i="lkH"></h2>
-        <form class="src" id="lkForm"><input type="text" id="lkUrl" data-ph="lkPh" placeholder="Link" autocomplete="off" autocapitalize="off" inputmode="url" aria-label="Link"><button class="btn" id="lkAdd" data-i="lkAdd"></button></form>
-        <p class="hint" style="margin-top:8px" data-i="lkHint"></p>
-      </section>
       <section class="card" id="np" aria-label="Now playing" style="margin-bottom:18px">
         <div class="cover" id="cover"><span><svg viewBox="0 0 64 64" width="100%" height="100%" fill="currentColor" aria-hidden="true"><rect x="6" y="28" width="4" height="8" rx="2"/><rect x="12" y="24" width="4" height="16" rx="2"/><rect x="18" y="19" width="4" height="26" rx="2"/><rect x="24" y="14" width="4" height="36" rx="2"/><rect x="30" y="8" width="4" height="48" rx="2"/><rect x="36" y="14" width="4" height="36" rx="2"/><rect x="42" y="19" width="4" height="26" rx="2"/><rect x="48" y="24" width="4" height="16" rx="2"/><rect x="54" y="28" width="4" height="8" rx="2"/></svg></span><img id="coverImg" alt=""></div>
         <div class="title" id="npTitle" style="margin-top:16px"></div>
@@ -295,11 +309,16 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
       </section>
     </div>
     <div id="vLib" hidden>
-      <section class="card" aria-label="Library" style="margin-bottom:18px">
-        <h2 data-i="libH"></h2>
-        <div id="lkList"></div>
-        <p class="hint" id="lkNone" data-i="lkNone"></p>
+      <div class="lhead"><h1 data-i="likedH"></h1><div class="hint" id="lkCnt"></div></div>
+      <div class="lctl"><button class="shuf" id="lkShuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button class="pall" id="lkPlayAll" aria-label="Play">▶</button></div>
+      <button class="addrow" id="addRow"><i>+</i><span data-i="addRow"></span></button>
+      <section class="card" id="addBox" hidden aria-label="Links" style="margin-bottom:18px">
+        <h2 data-i="lkH"></h2>
+        <form class="src" id="lkForm"><input type="text" id="lkUrl" data-ph="lkPh" placeholder="Link" autocomplete="off" autocapitalize="off" inputmode="url" aria-label="Link"><button class="btn" id="lkAdd" data-i="lkAdd"></button></form>
+        <p class="hint" style="margin-top:8px" data-i="lkHint"></p>
       </section>
+      <div id="lkList"></div>
+      <p class="hint" id="lkNone" data-i="lkNone"></p>
     </div>
 
       <section class="card fx" id="admin" hidden aria-label="Админ-панель">
@@ -319,6 +338,13 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
   </div>
 </div>
 
+<div id="mini" hidden><img id="miniImg" alt=""><div class="meta"><b id="miniT"></b><small class="hint" id="miniS"></small></div><button id="miniHeart">♡</button><button id="miniPlay" aria-label="Play">▶</button></div>
+<nav id="tabs">
+<button class="tab on" id="tHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-i="mHome"></span></button>
+<button class="tab" id="tPlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg><span data-i="aiPlayer"></span></button>
+<button class="tab" id="tAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i="lkAdd"></span></button>
+<button class="tab" id="tProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i="profile"></span></button>
+</nav>
 <div id="notice" hidden></div>
 
 <div id="profile" hidden>
@@ -332,6 +358,7 @@ html.ai-lock body{position:fixed;left:0;right:0;width:100%}
     <button class="btn ghost" id="pNick" data-i="pNick"></button>
     <button class="btn ghost" id="pTheme"></button>
     <button class="btn ghost" id="pOut" data-i="pOut"></button>
+    <button class="btn ghost" id="pLang" data-i="mLang"></button>
     <button class="btn ghost" id="pClose" data-i="pClose"></button>
   </div>
 </div>
@@ -355,7 +382,7 @@ const $ = id => document.getElementById(id);
 /* ---------- язык и тема ---------- */
 const LANG = {
 ru: {
-  lkH:'Добавить песню', lkPh:'Вставь ссылку из TikTok, YouTube, SoundCloud или Spotify', lkAdd:'Добавить', lkHint:'Песня сразу играет и сохраняется в твою библиотеку.', lkNone:'Пока пусто. Добавь песню по ссылке на главной.', lkPrev:'Назад', lkNext:'Дальше', lkBad:'Не получилось разобрать ссылку', libH:'Моя библиотека', mHome:'Главная', mLib:'Библиотека', mLang:'Language: English', mMenu:'Меню', npNone:'Добавь песню по ссылке', lkSave:'Сохранить', lkUnsave:'Убрать из библиотеки',
+  likedH:'Любимые треки', addRow:'Добавить треки', lkH:'Добавить песню', lkPh:'Вставь ссылку из TikTok, YouTube, SoundCloud или Spotify', lkAdd:'Добавить', lkHint:'Песня сразу играет и сохраняется в твою библиотеку.', lkNone:'Пока пусто. Добавь песню по ссылке на главной.', lkPrev:'Назад', lkNext:'Дальше', lkBad:'Не получилось разобрать ссылку', libH:'Моя библиотека', mHome:'Главная', mLib:'Библиотека', mLang:'Language: English', mMenu:'Меню', npNone:'Добавь песню по ссылке', lkSave:'Сохранить', lkUnsave:'Убрать из библиотеки',
   pick:'Выбери трек', pickSub:'Загрузи песню ниже', len:'Длина: ', nosound:'Нет звука? Проверь громкость и переключатель «без звука» сбоку телефона.',
   searchH:'Поиск треков', searchPh:'Название или исполнитель', find:'Найти', searchHint:'Находит 30-секундные превью. Полный трек загрузи сам ниже.',
   aiH:'lowsong AI', aiPh:'Напиши lowsong AI', aiHello:'lowsong AI', aiSub:'Опиши звук словами или просто пообщайся', aiS1:'Сделай грустный slowed с реверберацией', aiS2:'Добавь мощный бас, но чтобы слышно было на телефоне', aiS3:'Привет! Что ты умеешь?', aiErr:'ИИ недоступен.', aiNew:'Новый чат', aiPlayer:'Плеер', aiOpen:'К плееру', aiNote:'lowsong AI может ошибаться.', aiDisc:'lowsong — это ИИ, который может ошибаться.', aiVidBusy:'Эдит уже собирается. Подожди, пока он закончится, и напиши ещё раз.', aiVidNoStudio:'Не получилось загрузить Студию (нужен Premium и интернет). Сборка не запущена.', aiVidGone:'Файл этого эдита уже не хранится на устройстве. Попроси собрать его заново.', aiVidRestoring:'Достаю видео…', aiTkLong:'Всё ещё работаю, это занимает чуть дольше обычного…', aiVidText:'Видео с текстом', aiVidEdit:'Эдит из видео', aiTkVid:'Смотрю видео…|Ищу бит и ритм…|Продумываю нарезку…|Настраиваю эдит…', aiTkFind:'Ищу подходящий трек…|Сверяю результаты…', aiTkSound:'Подбираю параметры звука…|Настраиваю бас и пространство…|Проверяю баланс…', aiTkChat:'Размышляю…|Формулирую ответ…', aiVidLoad:'Готовлю эдит…', aiVidWait:'Эдит готов к сборке. Вернись на сайт, и я сразу начну', aiVidDone:'Эдит готов.', aiVidSave:'Сохранить в Фото', aiVidDl:'Скачать файл', aiVidFail:'Не получилось собрать эдит.', aiBug:'Это ошибка внутри сайта, а не в твоих файлах.', aiVidNone:'Сначала прикрепи видео, из которых собрать эдит.', aiMenu:'Меню', aiChats:'Чаты', aiNoChats:'Пока нет чатов', aiDelQ:'Удалить этот чат?', aiDel:'Удалить', aiAttPhoto:'Фото и видео', aiAttCam:'Камера', aiAttFile:'Файл (PDF, текст)', aiAttAdd:'Прикрепить', aiLook:'Посмотри вложение', aiAttMax:'Максимум 6 вложений.', aiAttBig:'Файл слишком большой.', aiAttFail:'Не получилось открыть файл.',
@@ -394,7 +421,7 @@ ru: {
   studioOnly:'Студия доступна только с premium, админам и владельцу.'
 },
 en: {
-  lkH:'Add a song', lkPh:'Paste a TikTok, YouTube, SoundCloud or Spotify link', lkAdd:'Add', lkHint:'The song plays right away and is saved to your library.', lkNone:'Nothing yet. Add a song by link on the home screen.', lkPrev:'Back', lkNext:'Next', lkBad:'Could not read this link', libH:'My library', mHome:'Home', mLib:'Library', mLang:'Язык: Русский', mMenu:'Menu', npNone:'Add a song by link', lkSave:'Save', lkUnsave:'Remove from library',
+  likedH:'Liked tracks', addRow:'Add tracks', lkH:'Add a song', lkPh:'Paste a TikTok, YouTube, SoundCloud or Spotify link', lkAdd:'Add', lkHint:'The song plays right away and is saved to your library.', lkNone:'Nothing yet. Add a song by link on the home screen.', lkPrev:'Back', lkNext:'Next', lkBad:'Could not read this link', libH:'My library', mHome:'Home', mLib:'Library', mLang:'Язык: Русский', mMenu:'Menu', npNone:'Add a song by link', lkSave:'Save', lkUnsave:'Remove from library',
   pick:'Pick a track', pickSub:'Upload a song below', len:'Length: ', nosound:'No sound? Check the volume and the silent switch on the side of your phone.',
   searchH:'Track search', searchPh:'Title or artist', find:'Search', searchHint:'Finds 30-second previews. Upload the full track yourself below.',
   aiH:'lowsong AI', aiPh:'Message lowsong AI', aiHello:'lowsong AI', aiSub:'Describe the sound or just chat', aiS1:'Make a sad slowed + reverb version', aiS2:'Add strong bass that is audible on a phone', aiS3:'Hi! What can you do?', aiErr:'AI is unavailable.', aiNew:'New chat', aiPlayer:'Player', aiOpen:'Open player', aiNote:'lowsong AI can make mistakes.', aiDisc:'lowsong is AI and can make mistakes.', aiVidBusy:'An edit is already being built. Wait for it to finish, then ask again.', aiVidNoStudio:'Could not load the Studio (Premium and a connection are required). The build was not started.', aiVidGone:'This edit file is no longer stored on this device. Ask me to build it again.', aiVidRestoring:'Loading the video…', aiTkLong:'Still working, this is taking a bit longer than usual…', aiVidText:'Text video', aiVidEdit:'Video edit', aiTkVid:'Looking at the video…|Finding the beat and rhythm…|Planning the cuts…|Setting up the edit…', aiTkFind:'Searching for a track…|Checking the results…', aiTkSound:'Choosing the sound settings…|Tuning the bass and space…|Checking the balance…', aiTkChat:'Thinking…|Putting the answer together…', aiVidLoad:'Preparing the edit…', aiVidWait:'The edit is ready to build. Come back to the site and I will start right away', aiVidDone:'Your edit is ready.', aiVidSave:'Save to Photos', aiVidDl:'Download file', aiVidFail:'Could not build the edit.', aiBug:'This is a bug inside the site, not a problem with your files.', aiVidNone:'Attach the videos to build the edit from first.', aiMenu:'Menu', aiChats:'Chats', aiNoChats:'No chats yet', aiDelQ:'Delete this chat?', aiDel:'Delete', aiAttPhoto:'Photos & videos', aiAttCam:'Camera', aiAttFile:'File (PDF, text)', aiAttAdd:'Attach', aiLook:'Take a look at the attachment', aiAttMax:'Up to 6 attachments.', aiAttBig:'File is too large.', aiAttFail:'Could not open the file.',
@@ -432,7 +459,7 @@ en: {
   otherInstall:'In the browser menu choose “Install app” or “Add to Home screen”.',
   studioOnly:'The Studio is only available with premium, to admins and the owner.'
 }};
-let lang = 'en'; try { if (localStorage.getItem('lowsong_lang') === 'ru') lang = 'ru'; } catch (e) {} // по умолчанию всегда английский
+let lang = /^ru/i.test(navigator.language || '') ? 'ru' : 'en'; try { const sl = localStorage.getItem('lowsong_lang'); if (sl === 'ru' || sl === 'en') lang = sl; } catch (e) {} // язык телефона, пока сам не выбрал
 const t = k => (LANG[lang] && LANG[lang][k]) || LANG.en[k] || k;
 let theme = 'dark'; try { if (localStorage.getItem('lowsong_theme') === 'light') theme = 'light'; } catch (e) {}
 function applyTheme() {
@@ -453,7 +480,7 @@ function applyLang() {
   if (typeof me !== 'undefined') { $('pRole').textContent = roleName(me.role) }
   if (!$('installHint').hidden) {} // текст подсказки уже обновлён через data-i
 }
-function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('lowsong_lang', lang); } catch (e) {} applyLang(); }
+function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('lowsong_lang', lang); } catch (e) {} applyLang(); renderLib(); paintCover(); }
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 /* ---------- онлайн, роли, админка ---------- */
 const hex = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
@@ -498,6 +525,7 @@ function onMsg(m) {
 }
 const roleName = r => r === 'owner' ? t('rOwner') : r === 'admin' ? t('rAdmin') : t('rUser');
 const ROLE = { get owner() { return t('rOwner'); }, get admin() { return t('rAdmin'); }, user: '' };
+const mkBtn = (txt, fn) => { const b = document.createElement('button'); b.className = 'btn ghost sm'; b.textContent = txt; b.onclick = fn; return b; };
 function renderUsers(list) {
   $('adminInfo').textContent = t('onlineNow') + list.length + (me.role === 'owner' ? t('youOwner') : t('youAdmin'));
   const rank = { owner: 0, admin: 1, user: 2 };
@@ -613,7 +641,7 @@ let lib = [], curT = null;
 try { lib = JSON.parse(localStorage.getItem('lowsong_lib') || '[]').filter(x => x && x.k && x.type && x.ref); } catch (e) {}
 try { const c = JSON.parse(localStorage.getItem('lowsong_cur') || 'null'); if (c && c.k && c.type && c.ref) curT = c; } catch (e) {}
 const persist = () => { try { localStorage.setItem('lowsong_lib', JSON.stringify(lib)); localStorage.setItem('lowsong_cur', JSON.stringify(curT)); } catch (e) {} };
-const lkSrc = x => ({ yt: 'https://www.youtube.com/embed/' + x.ref + '?autoplay=1', sc: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(x.ref) + '&auto_play=true', sp: 'https://open.spotify.com/embed/' + x.ref, tt: 'https://www.tiktok.com/embed/v2/' + x.ref }[x.type]);
+const lkSrc = x => ({ yt: 'https://www.youtube.com/embed/' + x.ref + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1', sc: 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(x.ref) + '&auto_play=true', sp: 'https://open.spotify.com/embed/' + x.ref, tt: 'https://www.tiktok.com/embed/v2/' + x.ref }[x.type]);
 const inLib = x => !!x && lib.some(y => y.k === x.k);
 const libIdx = () => curT ? lib.findIndex(y => y.k === curT.k) : -1;
 const refreshed = new Set();
@@ -631,10 +659,11 @@ function paintCover() { // обложка и название меняются �
   if (x && x.thumb) { c.classList.add('has'); img.referrerPolicy = 'no-referrer'; img.onerror = () => { c.classList.remove('has'); refreshThumb(x); }; img.src = x.thumb; }
   else { img.removeAttribute('src'); c.classList.remove('has'); }
   const hb = $('npHeart'); hb.textContent = inLib(x) ? '♥' : '♡'; hb.disabled = !x; hb.setAttribute('aria-label', t(inLib(x) ? 'lkUnsave' : 'lkSave'));
+  paintMini();
   const i = libIdx(); $('npPlay').disabled = !x; $('lkPrev').disabled = i <= 0; $('lkNext').disabled = !lib.length || (i >= 0 && i >= lib.length - 1);
 }
 function renderLib() {
-  $('dLibN').textContent = lib.length || ''; $('lkNone').hidden = lib.length > 0;
+  $('dLibN').textContent = lib.length || ''; $('lkCnt').textContent = cntTxt(lib.length); $('lkNone').hidden = lib.length > 0;
   const box = $('lkList'); box.innerHTML = '';
   lib.forEach(x => {
     const row = document.createElement('div'); row.className = 'item' + (curT && curT.k === x.k ? ' on' : ''); row.style.cursor = 'pointer';
@@ -645,24 +674,41 @@ function renderLib() {
     const b = document.createElement('b'); b.textContent = x.title || x.url;
     const sm = document.createElement('small'); sm.textContent = (x.author ? x.author + ' · ' : '') + LKN[x.type];
     meta.append(b, sm);
-    const d = document.createElement('button'); d.className = 'btn ghost sm'; d.textContent = '✕'; d.setAttribute('aria-label', 'Delete');
-    d.onclick = e => { e.stopPropagation(); lib = lib.filter(y => y.k !== x.k); persist(); paintCover(); renderLib(); };
+    const d = document.createElement('button'); d.className = 'dots'; d.textContent = '⋯'; d.setAttribute('aria-label', 'Menu');
+    d.onclick = e => { e.stopPropagation(); if (!confirm(t('lkUnsave') + '?')) return; lib = lib.filter(y => y.k !== x.k); persist(); paintCover(); renderLib(); };
     row.onclick = () => { playT(x); view('home'); };
     row.append(th, meta, d); box.appendChild(row);
   });
+}
+function maxVol(f, type) { // YouTube и SoundCloud дают выставить громкость на максимум
+  const m = type === 'yt' ? [{ event: 'command', func: 'unMute', args: [] }, { event: 'command', func: 'setVolume', args: [100] }] : type === 'sc' ? [{ method: 'setVolume', value: 100 }] : [];
+  m.forEach(o => [300, 1200, 3000].forEach(ms => setTimeout(() => { try { f.contentWindow.postMessage(JSON.stringify(o), '*'); } catch (e) {} }, ms)));
 }
 function playT(x) {
   curT = x; persist(); paintCover();
   const f = document.createElement('iframe'), box = $('lkPlayer');
   f.className = 'pf ' + x.type; f.src = lkSrc(x); f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true;
-  box.innerHTML = ''; box.appendChild(f); renderLib();
+  f.onload = () => maxVol(f, x.type); box.innerHTML = ''; box.appendChild(f); renderLib();
 }
 const drawer = $('drawer');
 function drawerOpen() { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); drawer.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('open'))); }
 function drawerClose() { drawer.classList.remove('open'); setTimeout(() => { if (!drawer.classList.contains('open')) drawer.hidden = true; }, 240); }
-function view(v) { $('vHome').hidden = v !== 'home'; $('vLib').hidden = v !== 'lib'; $('dHome').classList.toggle('on', v === 'home'); $('dLib').classList.toggle('on', v === 'lib'); drawerClose(); }
+function cntTxt(n) { if (lang === 'ru') { const a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? 'трек' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'трека' : 'треков'); } return n + ' track' + (n === 1 ? '' : 's'); }
+function paintMini() {
+  const x = curT; $('mini').hidden = !x || $('vLib').hidden; if (!x) return;
+  $('miniT').textContent = x.title || x.url; $('miniS').textContent = (x.author ? x.author + ' · ' : '') + LKN[x.type];
+  const im = $('miniImg'); if (x.thumb) { im.referrerPolicy = 'no-referrer'; im.src = x.thumb; im.style.visibility = 'visible'; } else im.style.visibility = 'hidden';
+  const h = $('miniHeart'); h.textContent = inLib(x) ? '♥' : '♡'; h.style.color = '';
+}
+function view(v) { $('vHome').hidden = v !== 'home'; $('vLib').hidden = v !== 'lib'; $('tHome').classList.toggle('on', v === 'lib'); $('tPlay').classList.toggle('on', v === 'home'); drawerClose(); paintMini(); window.scrollTo && window.scrollTo(0, 0); }
+$('tHome').onclick = () => view('lib'); $('tPlay').onclick = () => view('home'); $('tProf').onclick = openProfile;
+$('tAdd').onclick = $('addRow').onclick = () => { view('lib'); $('addBox').hidden = false; $('lkUrl').focus(); };
+$('mini').onclick = () => view('home'); $('miniPlay').onclick = e => { e.stopPropagation(); view('home'); }; $('miniHeart').onclick = e => { e.stopPropagation(); $('npHeart').onclick(); };
+$('lkPlayAll').onclick = () => { if (lib.length) { playT(lib[0]); view('home'); } };
+$('lkShuf').onclick = () => { if (lib.length) { playT(lib[Math.floor(Math.random() * lib.length)]); view('home'); } };
+$('pLang').onclick = toggleLang;
 $('menuBtn').onclick = drawerOpen; $('drClose').onclick = $('drScrim').onclick = drawerClose;
-$('dHome').onclick = () => view('home'); $('dLib').onclick = () => view('lib');
+
 $('dProf').onclick = () => { drawerClose(); openProfile(); }; $('dLang').onclick = () => { toggleLang(); drawerClose(); };
 $('lkForm').onsubmit = async e => {
   e.preventDefault(); const u = $('lkUrl').value.trim(); if (!u) return;
@@ -673,7 +719,7 @@ $('lkForm').onsubmit = async e => {
     const x = { ...j.track }; delete x.id; x.k = lkKey(x);
     const old = lib.find(y => y.k === x.k);
     if (old) { old.thumb = x.thumb || old.thumb; old.title = x.title || old.title; old.author = x.author || old.author; } else lib.unshift(x);
-    $('lkUrl').value = ''; playT(old || x); view('home');
+    $('lkUrl').value = ''; $('addBox').hidden = true; playT(old || x); view('home');
   } catch (err) { showNotice(t('lkBad')); }
   btn.disabled = false;
 };
@@ -686,7 +732,7 @@ $('npPlay').onclick = () => { if (curT) playT(curT); };
 $('lkPrev').onclick = () => { const i = libIdx(); if (i > 0) playT(lib[i - 1]); };
 $('lkNext').onclick = () => { const i = libIdx(), n = lib[i + 1]; if (n) playT(n); else if (i < 0 && lib[0]) playT(lib[0]); };
 paintCover(); renderLib();
-applyLang();
+applyLang(); view('lib');
 connect();
 </script>
 </body>
