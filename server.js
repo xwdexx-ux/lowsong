@@ -253,7 +253,24 @@ function tikMusic(html) { // из страницы TikTok берём музык�
   for (; j < html.length; j++) { const c = html[j]; if (inS) { if (c === '\\') j++; else if (c === '"') inS = false; } else if (c === '"') inS = true; else if (c === '{') d++; else if (c === '}' && --d === 0) break; }
   try {
     const m = JSON.parse(html.slice(i + 8, j + 1)), pu = m.playUrl, url = typeof pu === 'string' ? pu : (pu && pu.UrlList && pu.UrlList[0]) || '';
-    return { title: String(m.title || ''), author: String(m.authorName || ''), cover: String(m.coverLarge || m.coverMedium || m.coverThumb || ''), audio: /^https:\/\//.test(url) ? url : '' };
+    return { title: String(m.title || ''), author: String(m.authorName || ''), original: !!m.original, cover: String(m.coverLarge || m.coverMedium || m.coverThumb || ''), audio: /^https:\/\//.test(url) ? url : '' };
+  } catch (e) { return null; }
+}
+// Распознавание по звуку (как Shazam): нужен ключ AUDD_API_TOKEN с audd.io. Без ключа работает как раньше
+const AUDD = process.env.AUDD_API_TOKEN || '', recCache = new Map();
+async function itunesCover(title, artist) { // обложка альбома из бесплатного каталога iTunes
+  try {
+    const r = await fetch('https://itunes.apple.com/search?entity=song&limit=1&term=' + encodeURIComponent(artist + ' ' + title), { signal: AbortSignal.timeout(6000) });
+    const a = ((await r.json()).results || [])[0]; return a && a.artworkUrl100 ? a.artworkUrl100.replace(/\d+x\d+bb/, '600x600bb') : '';
+  } catch (e) { return ''; }
+}
+async function recognize(audioUrl) {
+  if (!AUDD || !audioUrl) return null;
+  try {
+    const r = await fetch('https://api.audd.io/', { method: 'POST', body: new URLSearchParams({ api_token: AUDD, url: audioUrl, return: 'apple_music,spotify' }), signal: AbortSignal.timeout(20000) });
+    const d = (await r.json()).result; if (!d || !d.title) return null;
+    const am = d.apple_music && d.apple_music.artwork && d.apple_music.artwork.url, sp = d.spotify && d.spotify.album && d.spotify.album.images && d.spotify.album.images[0] && d.spotify.album.images[0].url;
+    return { title: String(d.title), author: String(d.artist || ''), cover: (am ? am.replace('{w}', '600').replace('{h}', '600') : '') || sp || '' };
   } catch (e) { return null; }
 }
 async function resolve(raw) {
@@ -283,6 +300,11 @@ async function resolve(raw) {
     if (music.title) tr.title = music.title.slice(0, 200); if (music.author) tr.author = music.author.slice(0, 80);
     if (/^https:\/\//.test(music.cover)) tr.thumb = music.cover.slice(0, 1500); if (music.audio) tr.au = music.audio.slice(0, 2000);
   }
+  if (type === 'tt' && music && music.audio && (music.original || !music.title)) { // «оригинальный звук»: узнаём, какая это песня
+    let rec = recCache.get(ref);
+    if (rec === undefined) { rec = await recognize(music.audio); if (rec && !rec.cover) rec.cover = await itunesCover(rec.title, rec.author); if (recCache.size > 500) recCache.clear(); recCache.set(ref, rec); }
+    if (rec) { tr.title = rec.title.slice(0, 200); tr.author = rec.author.slice(0, 80); if (/^https:\/\//.test(rec.cover)) tr.thumb = rec.cover.slice(0, 1500); }
+  }
   return tr;
 }
 async function resolveLink(req, res) {
@@ -292,6 +314,43 @@ async function resolveLink(req, res) {
   return t ? out(200, { track: t }) : out(400, { error: 'bad link' });
 }
 
+// Поиск песен и исполнителей: каталог iTunes (бесплатно, без ключа), играет 30-секундный фрагмент. Ищем в магазинах US и RU
+// Полные песни: поиск по YouTube (официальный API, нужен бесплатный ключ YOUTUBE_API_KEY), играют через встроенный плеер YouTube
+const YT_KEY = process.env.YOUTUBE_API_KEY || '', ytCache = new Map();
+const unesc = s => String(s || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+async function ytSearch(q) {
+  const key = q.toLowerCase(), hit = ytCache.get(key); if (hit && Date.now() - hit.at < 3600000) return hit.v; // повторный запрос не тратит дневной лимит
+  const r = await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=20&q=' + encodeURIComponent(q) + '&key=' + YT_KEY, { signal: AbortSignal.timeout(8000) });
+  const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || 'youtube');
+  const v = (j.items || []).filter(i => i.id && /^[\w-]{6,20}$/.test(i.id.videoId || '')).map(i => ({ type: 'yt', ref: i.id.videoId, url: 'https://www.youtube.com/watch?v=' + i.id.videoId, title: unesc(i.snippet.title).slice(0, 200), topic: / - Topic$/.test(i.snippet.channelTitle || ''), author: unesc(i.snippet.channelTitle).replace(/ - Topic$/, '').slice(0, 80), thumb: 'https://i.ytimg.com/vi/' + i.id.videoId + '/mqdefault.jpg' }));
+  if (ytCache.size > 300) ytCache.clear(); ytCache.set(key, { at: Date.now(), v }); return v;
+}
+async function searchSongs(req, res) {
+  const out = (code, o) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
+  if (limited(req, 40)) return out(429, { error: 'limit' });
+  const q = (new URL(req.url, 'http://x').searchParams.get('q') || '').trim().slice(0, 100);
+  if (!q) return out(200, { tracks: [] });
+  const byA = new URL(req.url, 'http://x').searchParams.get('artist') === '1'; // страница исполнителя: ищем именно по имени исполнителя, больше песен
+  const one = cc => fetch('https://itunes.apple.com/search?media=music&entity=song&limit=' + (byA ? 50 : 25) + (byA ? '&attribute=artistTerm' : '') + '&country=' + cc + '&term=' + encodeURIComponent(q), { signal: AbortSignal.timeout(8000) }).then(r => r.json()).then(j => j.results || []).catch(() => null);
+  const [us, ru] = await Promise.all([one('US'), one('RU')]);
+  if (us === null && ru === null) return out(502, { error: 'search' });
+  const seen = new Set(), tracks = [];
+  for (const a of [...(us || []), ...(ru || [])]) {
+    if (!a.trackId || seen.has(a.trackId) || !/^https:\/\//.test(a.previewUrl || '')) continue; seen.add(a.trackId);
+    tracks.push({ type: 'it', ref: String(a.trackId), url: String(a.trackViewUrl || '').slice(0, 500), title: String(a.trackName || '').slice(0, 200), author: String(a.artistName || '').slice(0, 80),
+      thumb: String(a.artworkUrl100 || '').replace(/\d+x\d+bb/, '600x600bb').slice(0, 500), au: a.previewUrl, e: a.trackExplicitness === 'explicit' ? 1 : 0, q: (String(a.artistName || '') + ' ' + String(a.trackName || '')).slice(0, 150) });
+  }
+  out(200, { tracks: tracks.slice(0, byA ? 70 : 40), full: !!YT_KEY });
+}
+// Нашли песню в каталоге: ищем для неё полную версию на YouTube (одна проверка на песню, дальше она запоминается в библиотеке)
+async function matchSong(req, res) {
+  const out = (code, o) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
+  if (!YT_KEY) return out(404, { error: 'nokey' });
+  if (limited(req, 20)) return out(429, { error: 'limit' });
+  const q = (new URL(req.url, 'http://x').searchParams.get('q') || '').trim().slice(0, 150); if (!q) return out(400, { error: 'q' });
+  try { const v = await ytSearch(q + ' audio'), best = v.find(x => x.topic) || v[0]; return best ? out(200, { track: best }) : out(404, { error: 'none' }); }
+  catch (e) { console.log('youtube match error:', e.message); return out(502, { error: 'yt' }); }
+}
 const fileCache = new Map(); // имя -> { m: mtime, raw, gz }
 function sendCached(req, res, name, type, cc) {
   const fp = path.join(__dirname, name), bad = () => { res.writeHead(500); res.end(name + ' not found'); };
@@ -312,6 +371,8 @@ const server = http.createServer((req, res) => {
   if (req.url === '/health') return res.end('ok');
   const pth = req.url.split('?')[0];
   if (pth === '/api/resolve') return resolveLink(req, res);
+  if (pth === '/api/search') return searchSongs(req, res);
+  if (pth === '/api/match') return matchSong(req, res);
   const file = req.url.split('?')[0], type = APP_FILES[file];
   if (type) return fs.readFile(path.join(__dirname, file.slice(1)), (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found'); }
